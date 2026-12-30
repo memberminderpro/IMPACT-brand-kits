@@ -1,7 +1,7 @@
 name: Title scope
 
 # The main changelog says which brand changed by the scope in the title. This
-# checks that a title that makes a release names the kit that changed, or site.
+# checks that a title that makes a release names the kit that changed, site or setup.
 
 on:
   pull_request:

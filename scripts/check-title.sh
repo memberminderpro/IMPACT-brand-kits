@@ -21,22 +21,23 @@ case "$type" in
   *) [ -n "$breaking" ] || { echo "No release from this title: $title"; exit 0; } ;;
 esac
 
-ims="" isn="" ibc="" site=""
+ims="" isn="" ibc="" site="" setup=""
 while IFS= read -r file; do
   case "$file" in
     impact-membership-solutions/*) ims=ims ;;
     impact-speakers-network/*)     isn=isn ;;
     impact-business-connect/*)     ibc=ibc ;;
     impact-brand-kit-site/*)       site=site ;;
+    setup/*|scripts/package.sh)    setup=setup ;;
   esac
 done
 
 want="$(printf '%s\n' $ims $isn $ibc | sort | paste -sd, -)"
-want="${want:-$site}"
+want="${want:-${site:-$setup}}"
 have="$(tr ',' '\n' <<<"$scope" | tr -d ' ' | sort | paste -sd, -)"
 
 if [ -z "$want" ]; then
-  echo "This title makes a release, but no kit and no site file changed: $title" >&2
+  echo "This title makes a release, but no kit, site or setup file changed: $title" >&2
   echo "Use docs, chore, ci or another type that makes no release." >&2
   exit 1
 fi

@@ -51,18 +51,19 @@ release must name it:
 | `isn` | `impact-speakers-network` |
 | `ibc` | `impact-business-connect` |
 | `site` | `impact-brand-kit-site`, when no kit changed |
+| `setup` or `scripts/package.sh` | `setup`, when no kit and no site file changed |
 
 - The folder decides which kit gets the new version, not the scope.
 - When a kit change also updates the site's copy of the file, use the kit's scope.
 - If one change must touch several kits, name each one: `fix(ims,isn): ...`.
-- If a change touches no kit and not the site, use a type that makes no release.
+- If a change touches no kit, the site or `setup`, use a type that makes no release.
 - If the pull request has only one commit, GitHub uses that commit's message as
   the merged title, so it must follow the same rules.
 
 ## Versions and releases
 
 Each kit has its own version, which changes only when that kit changes. The
-repository has a version too, which changes when any kit or the site changes. The
+repository has a version too, which changes when any kit, the site or `setup` changes. The
 numbers move separately: repository 1.4.0 can hold a kit that is still at 1.0.1.
 
 | Version of | Changelog | Tag |
@@ -79,7 +80,8 @@ numbers move separately: repository 1.4.0 can hold a kit that is still at 1.0.1.
    for each of those kits. That merge is the maintainer's decision.
 3. Each kit tag builds that kit's zip, its AI skill zip and its AI guide, attaches
    them to the draft, and publishes it. The repository release has the main
-   changelog entry and no zip.
+   changelog entry and `IMPACT-Brand-Kits.zip`: all three kits in one folder, with
+   the files in `setup`. Keep that file name, because people have the link.
 
 A published release is locked: nobody can add or replace its files. If one is
 wrong, release a new version.
@@ -105,7 +107,7 @@ The kit zips, AI skill zips and AI guides go to `build/`, which git ignores. The
 | `pr-title` | Conventional Commit title |
 | `secret-scan` | No secrets in the files or the history |
 | `package` | All three kits and their AI skills build cleanly |
-| `title-scope` | A title that makes a release names the kit that changed, or `site` |
+| `title-scope` | A title that makes a release names the kit that changed, `site` or `setup` |
 
 All five live in `.github/workflows`. The first three, and the Release Please
 workflow, are copies of the organization's shared versions. This repository is
