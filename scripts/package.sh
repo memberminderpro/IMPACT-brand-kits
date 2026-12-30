@@ -4,8 +4,15 @@
 #   scripts/package.sh                          every kit
 #   scripts/package.sh impact-speakers-network  one kit
 #
-# Writes build/<kit>-v<version>.zip, holding one folder named after the kit. The
-# version comes from .release-please-manifest.json.
+# Writes three files for each kit. The version comes from
+# .release-please-manifest.json.
+#
+#   build/<kit>-v<version>.zip           the kit, in one folder named after it
+#   build/<kit>-ai-skill-v<version>.zip  the brand skill for Claude, ChatGPT and
+#                                        other AI tools: ai-skill/SKILL.md with
+#                                        the kit files it needs
+#   build/<kit>-ai-guide-v<version>.md   the same instructions as one text file,
+#                                        for AI tools that cannot load a skill
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,14 +27,64 @@ if [ $# -gt 0 ]; then
 fi
 
 mkdir -p "$build"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+# Some AI tools refuse uploads with spaces, brackets or @ in a file name. The skill
+# uses plain names, in its files and in the text that points to them.
+plain_names() {
+  sed -e 's|fonts/\([A-Za-z]*\) \([A-Za-z]*\)/|fonts/\1-\2/|g' -e 's/\[[a-z,]*\]\.ttf/-Variable.ttf/g' -e 's/@\([0-9]\)x/-\1x/g'
+}
+
+# Copy the kit files the skill needs, at the paths brand.yaml gives them.
+fill_skill() { # kit folder, skill folder
+  local file to
+  (cd "$1" && {
+    find . -type f ! -path '*/.*' ! -name Thumbs.db \( \
+      -path './brand.yaml' -o -path './brand.tokens.json' \
+      -o -path '*/svg/*.svg' -o -path '*/web-and-app/*' \
+      -o -path '*/png/*@4x.png' -o -path '*/png/lockup/*-1600w.png' \
+      -o -path '*/social/*.svg' -o -path '*/social/*.png' \
+      -o -path './email/*.png' -o -path '*icon/*-icon-1024.png' \)
+    # The fonts brand.yaml lists, each with its license.
+    sed -n 's|^ *- path: \(fonts/.*\)$|\1|p' brand.yaml | while IFS= read -r file; do
+      echo "$file"
+      echo "$(dirname "$file")/OFL.txt"
+    done | sort -u
+  }) | while IFS= read -r file; do
+    to="$2/$(plain_names <<<"$file")"
+    mkdir -p "$(dirname "$to")"
+    cp "$1/$file" "$to"
+  done
+  plain_names < "$1/brand.yaml" > "$2/brand.yaml"
+  plain_names < "$1/ai-skill/SKILL.md" > "$2/SKILL.md"
+}
+
+# Stop when the skill names a file it does not hold or a color the kit does not have.
+check_skill() { # skill folder
+  local path color bad=""
+  [ "$(sed -n 's/^name: //p' "$1/SKILL.md")" = "$(basename "$1")" ] || { echo "The name in SKILL.md must be $(basename "$1")" >&2; bad=1; }
+  if (cd "$1" && find . -type f | grep '[^A-Za-z0-9._/-]') >&2; then echo "$(basename "$1") needs plain file names" >&2; bad=1; fi
+  while IFS= read -r path; do
+    [ -e "$1/$path" ] || { echo "$(basename "$1") has no $path" >&2; bad=1; }
+  done < <(
+    grep -oE '`[^` ]+/[^` ]*`' "$1/SKILL.md" | tr -d '`' | grep -vE '^(png|svg)/$'
+    grep -oE '(ims-[a-z-]+|svg|icon|social|fonts)/[^#}]+\.(svg|ttf)|[a-z-]+/web-and-app' "$1/brand.yaml"
+  )
+  while IFS= read -r color; do
+    grep -qiF "$color" "$1/brand.yaml" "$1/brand.tokens.json" || { echo "$(basename "$1") uses $color, which is not in the kit" >&2; bad=1; }
+  done < <(grep -oE '#[0-9A-Fa-f]{6}' "$1/SKILL.md" | sort -u)
+  [ -z "$bad" ]
+}
 
 for kit in "${kits[@]}"; do
   version="$(jq -er --arg kit "$kit" '.[$kit]' "$root/.release-please-manifest.json")"
   zip="$build/$kit-v$version.zip"
   rm -f "$zip"
 
-  # Hidden files are operating system leftovers. They never ship.
-  (cd "$root" && find "$kit" -type f ! -path '*/.*' ! -name Thumbs.db | LC_ALL=C sort | zip -qX "$zip" -@)
+  # Hidden files are operating system leftovers. They never ship. The skill has its
+  # own zip.
+  (cd "$root" && find "$kit" -type f ! -path '*/.*' ! -path "$kit/ai-skill/*" ! -name Thumbs.db | LC_ALL=C sort | zip -qX "$zip" -@)
 
   names="$(unzip -Z1 "$zip")"
   [ "$(cut -d/ -f1 <<<"$names" | sort -u)" = "$kit" ] || { echo "$zip must hold one folder: $kit" >&2; exit 1; }
@@ -35,4 +92,23 @@ for kit in "${kits[@]}"; do
     grep -qxF "$kit/$need" <<<"$names" || { echo "$zip is missing $need" >&2; exit 1; }
   done
   echo "built build/$(basename "$zip") ($(wc -l <<<"$names" | tr -d ' ') files)"
+
+  skill="$kit-brand"
+  zip="$build/$kit-ai-skill-v$version.zip"
+  rm -f "$zip"
+  mkdir "$work/$skill"
+  fill_skill "$root/$kit" "$work/$skill"
+  check_skill "$work/$skill"
+  (cd "$work" && find "$skill" -type f | LC_ALL=C sort | zip -qX "$zip" -@)
+  echo "built build/$(basename "$zip") ($(unzip -Z1 "$zip" | wc -l | tr -d ' ') files)"
+
+  guide="$build/$kit-ai-guide-v$version.md"
+  {
+    # The instructions without their heading block, then the brand file.
+    awk 'on; /^---$/ && ++n == 2 { on = 1 }' "$root/$kit/ai-skill/SKILL.md"
+    printf '\n## The brand file, brand.yaml\n\n```yaml\n'
+    cat "$root/$kit/brand.yaml"
+    printf '```\n'
+  } | sed '1{/^$/d;}' > "$guide"
+  echo "built build/$(basename "$guide")"
 done

@@ -13,8 +13,11 @@
 
 - Get the design approved before you open the pull request.
 - When a logo, icon, color or font changes, update everything that shows it:
-  SVG, PNG, JPEG and PDF, the brand guide, `brand.tokens.json`, `brand.yaml` and
-  the kit's README.
+  SVG, PNG, JPEG and PDF, the brand guide, `brand.tokens.json`, `brand.yaml`,
+  `ai-skill/SKILL.md` and the kit's README.
+- Edit only `SKILL.md` in `ai-skill/`. The packaging script adds the logos, fonts
+  and `brand.yaml` from the kit, and stops if `SKILL.md` names a file or a color
+  the kit does not have.
 - Keep the file names. People and websites link to them. Renaming or removing a
   file is a breaking change.
 - Outline the lettering in SVG and PDF logos, so they need no fonts.
@@ -74,7 +77,8 @@ numbers move separately: repository 1.4.0 can hold a kit that is still at 1.0.1.
    Each version goes up once, by the largest change waiting.
 2. Merging the release PR creates a tag and a release for the repository and for
    each of those kits. That merge is the maintainer's decision.
-3. Each kit tag builds that kit's zip and attaches it to the kit's release. The
+3. Each kit tag builds that kit's zip, its AI skill zip and its AI guide, and
+   attaches them to the kit's release. The
    repository release has the main changelog entry and no zip.
 
 Release Please owns the version numbers, the changelogs, the tags and
@@ -87,7 +91,7 @@ scripts/package.sh                          # every kit
 scripts/package.sh impact-speakers-network  # one kit
 ```
 
-The zips go to `build/`, which git ignores. The script needs `jq`, `zip` and
+The kit zips, AI skill zips and AI guides go to `build/`, which git ignores. The script needs `jq`, `zip` and
 `unzip`.
 
 ## Checks
@@ -97,7 +101,7 @@ The zips go to `build/`, which git ignores. The script needs `jq`, `zip` and
 | `branch-name` | `type/short-description` |
 | `pr-title` | Conventional Commit title |
 | `secret-scan` | No secrets in the files or the history |
-| `package` | All three kits build into a clean zip |
+| `package` | All three kits and their AI skills build cleanly |
 | `title-scope` | A title that makes a release names the kit that changed, or `site` |
 
 All five live in `.github/workflows`. The first three, and the Release Please
