@@ -1,0 +1,17 @@
+IMPACT brand kits, 2026-12-29
+
+One folder per brand: Impact Membership Solutions, Impact Speakers Network, Impact Business Connect.
+Each has:
+  a brand guide (PDF) with the color values, fonts, sizes and rules
+  brand.tokens.json, the exact values for design tools and code
+  brand.yaml, the logos, colors, fonts and rules in one text file
+  the logos, the icon and the one-color mark as SVG, PNG, JPEG and PDF
+  the font files, for computers and for websites
+  a README that says which file to use
+
+SVG    first choice for web and design. Any size.
+PNG    transparent background.
+JPEG   has a background, because JPEG cannot be transparent.
+PDF    for print. Colors are screen colors (RGB): ask the printer for a proof.
+
+The icon in the logo and the icon on its own are drawn differently on purpose. Do not swap them.
