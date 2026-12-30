@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   release:
-    uses: memberminderpro/.github/.github/workflows/release-please.yml@main
+    uses: ./.github/workflows/reusable-release-please.yml
     with:
       use_app_token: true
     secrets: inherit

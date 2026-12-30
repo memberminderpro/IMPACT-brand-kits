@@ -1,0 +1,99 @@
+name: PR quality (reusable)
+
+# Copied from memberminderpro/.github, which is private. A public repository
+# cannot call a workflow in a private one, so carry later changes over by hand.
+#
+# Reusable: called from a repository's own workflow.
+#
+#   jobs:
+#     quality:
+#       uses: ./.github/workflows/reusable-pr-quality.yml
+#
+# Checks that cost nothing to run and catch the mistakes that silently break
+# Release Please: a PR title that is not a Conventional Commit, and a branch
+# name that gives no clue what it does.
+#
+# Required-check contexts this produces: branch-name, pr-title, secret-scan.
+# Renaming a job renames the context, and a ruleset that waits for the old name
+# never clears.
+
+on:
+  workflow_call:
+    inputs:
+      allow_branch_prefixes:
+        description: Conventional Commit types allowed as a branch prefix.
+        type: string
+        required: false
+        default: "feat|fix|chore|docs|refactor|test|ci|build|perf|revert|style"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  branch-name:
+    name: branch-name
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the branch name is semantic
+        env:
+          BRANCH: ${{ github.head_ref }}
+          PREFIXES: ${{ inputs.allow_branch_prefixes }}
+        run: |
+          set -euo pipefail
+          # type/short-description, plus release-please's own branch.
+          if [[ "$BRANCH" =~ ^(${PREFIXES})/[a-z0-9][a-z0-9._-]*$ ]] \
+             || [ "$BRANCH" = "release-please--branches--main" ]; then
+            echo "Branch name ok: $BRANCH"
+            exit 0
+          fi
+          echo "::error::Branch '$BRANCH' is not a semantic name. Use type/short-description, for example feat/batch-counts or fix/reply-depth."
+          exit 1
+
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            style
+            test
+            build
+            ci
+            chore
+            revert
+          # Squash merges use the title as the commit, so the title is what
+          # Release Please reads and what the changelog will say.
+
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install gitleaks (pinned)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          set -euo pipefail
+          curl -sSfL -o /tmp/gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks version
+
+      - name: Scan the full history
+        run: /tmp/gitleaks git . --redact --verbose
