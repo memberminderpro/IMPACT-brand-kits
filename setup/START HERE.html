@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here: IMPACT brand kits</title>
+<style>
+@font-face{font-family:Manrope;src:url("impact-membership-solutions/fonts/Manrope/web/Manrope-Variable.woff2") format("woff2");font-weight:200 800}
+@font-face{font-family:"DM Sans";src:url("impact-membership-solutions/fonts/DM%20Sans/web/DMSans-Variable.woff2") format("woff2");font-weight:100 1000}
+*{box-sizing:border-box}
+body{margin:0;background:#F5F1E8;color:#11293A;font:18px/1.6 "DM Sans","Segoe UI",-apple-system,Arial,sans-serif}
+header{background:#071725;color:#FFFEFA;padding:40px 24px 48px}
+header>div{max-width:712px;margin:auto}
+header img{display:block;width:290px;max-width:100%;height:auto;margin-bottom:48px}
+h1,h2{font-family:Manrope,"Segoe UI",-apple-system,Arial,sans-serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,7vw,56px)}
+header p{margin:16px 0 0;font-size:20px}
+main{max-width:760px;margin:auto;padding:8px 24px 64px}
+section{padding:36px 0;border-bottom:1px solid #c9c2b2}
+section:last-child{border:0}
+h2{font-size:28px;margin-bottom:14px}
+h3{font-size:18px;margin:22px 0 4px}
+p{margin:0 0 12px}
+.say{background:#FFFEFA;border:1px solid #c9c2b2;padding:18px 20px;margin:14px 0}
+button{font-family:inherit;font-size:16px;font-weight:700;background:#C49A4A;color:#071725;border:0;padding:12px 20px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #11293A;outline-offset:3px}
+a{color:#7D5D29}
+</style>
+</head>
+<body>
+<header><div>
+<img src="impact-membership-solutions/ims-logos/A-one-line/svg/ims-lockup-one-line-on-dark.svg" alt="IMPACT Membership Solutions, a Member Minder Pro company">
+<h1>Use the IMPACT brands with your AI</h1>
+<p>Three steps, and nothing else to install.</p>
+</div></header>
+<main>
+<section>
+<h2>1. Put this folder in Documents</h2>
+<p>If the <b>@FOLDER@</b> folder is already in your Documents, go to step 2. If not, drag it there now.</p>
+</section>
+<section>
+<h2>2. Show the folder to your AI</h2>
+<p>Use the app on your computer, not the website.</p>
+<h3>Claude</h3>
+<p>Start a new task in Cowork or Code. Choose the folder button by the message box, then pick <b>@FOLDER@</b>.</p>
+<h3>ChatGPT or Codex</h3>
+<p>Open a folder, or add one to a project, then pick <b>@FOLDER@</b>.</p>
+<h3>Any other AI, or a website or phone</h3>
+<p>Open the folder named <b>For other AI tools</b>. Open your brand&rsquo;s folder there and drag all three files into the chat.</p>
+<p>The app may ask for permission to use the folder. Allow it. If you can't find the folder button, ask the AI: &ldquo;How do I give you a folder on my computer?&rdquo;</p>
+</section>
+<section>
+<h2>3. Ask for what you need</h2>
+<p>Try this first:</p>
+<div class="say"><p id="a">Read AGENTS.md in this folder. Are the IMPACT brand kits ready to use?</p><button type="button" data-copy="a">Copy</button></div>
+<p>Then ask for something real, and name the brand:</p>
+<div class="say"><p id="b">Make a LinkedIn post and a matching picture for IMPACT Membership Solutions about why members leave.</p><button type="button" data-copy="b">Copy</button></div>
+<p>Finished work goes into a folder named <b>My work</b>, inside this one. Check it before you publish it, because AI makes mistakes.</p>
+</section>
+<section>
+<h2>Getting a newer version</h2>
+<p>This is version @VERSION@. <a href="https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IMPACT-Brand-Kits.zip">Download the newest version</a>. If its folder has a higher number, put it in Documents and show it to your AI. Move your <b>My work</b> folder into it before you delete the old one.</p>
+</section>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){
+  var s=getSelection(),r=document.createRange();
+  r.selectNodeContents(document.getElementById(b.dataset.copy));s.removeAllRanges();s.addRange(r);
+  b.textContent=document.execCommand("copy")?"Copied":"Selected. Now copy it.";
+}});
+</script>
+</body>
+</html>

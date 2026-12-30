@@ -13,17 +13,25 @@
 #                                        the kit files it needs
 #   build/<kit>-ai-guide-v<version>.md   the same instructions as one text file,
 #                                        for AI tools that cannot load a skill
+#
+# With every kit, it also writes the download for people who are not technical:
+#
+#   build/IMPACT-Brand-Kits.zip          all three kits in one folder, with the
+#                                        files in setup/. An AI app that opens the
+#                                        folder finds its instructions there.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 build="$root/build"
 kits=(impact-membership-solutions impact-speakers-network impact-business-connect)
+all=1
 
 if [ $# -gt 0 ]; then
   found=""
   for kit in "${kits[@]}"; do [ "$kit" = "$1" ] && found=1; done
   [ -n "$found" ] || { echo "Unknown kit: $1. Use one of: ${kits[*]}" >&2; exit 1; }
   kits=("$1")
+  all=""
 fi
 
 mkdir -p "$build"
@@ -112,3 +120,44 @@ for kit in "${kits[@]}"; do
   } | sed '1{/^$/d;}' > "$guide"
   echo "built build/$(basename "$guide")"
 done
+
+[ -n "$all" ] || exit 0
+
+version="$(jq -er '.["."]' "$root/.release-please-manifest.json")"
+# The version is in the folder name, so a new download never replaces a folder that
+# holds somebody's work.
+folder="IMPACT Brand Kits $version"
+zip="$build/IMPACT-Brand-Kits.zip"
+rm -f "$zip"
+mkdir -p "$work/$folder/For other AI tools"
+cp "$root/setup/AGENTS.md" "$root/setup/CLAUDE.md" "$work/$folder/"
+sed -e "s/@FOLDER@/$folder/g" -e "s/@VERSION@/$version/g" "$root/setup/START HERE.html" > "$work/$folder/START HERE.html"
+for kit in "${kits[@]}"; do
+  kit_version="$(jq -er --arg kit "$kit" '.[$kit]' "$root/.release-please-manifest.json")"
+  unzip -q "$build/$kit-v$kit_version.zip" -d "$work/$folder"
+  cp "$root/$kit/ai-skill/SKILL.md" "$work/$folder/$kit/SKILL.md"
+  # For an AI that takes attachments only: the guide with the main logo.
+  chat="$work/$folder/For other AI tools/$kit"
+  mkdir "$chat"
+  cp "$build/$kit-ai-guide-v$kit_version.md" "$chat/$kit-guide.md"
+  for ground in dark light; do
+    cp "$root/$kit"/ims-logos/A-one-line/png/*-on-$ground@4x.png "$chat/logo-on-$ground.png" 2>/dev/null ||
+      cp "$root/$kit"/png/lockup/*-on-$ground-1600w.png "$chat/logo-on-$ground.png"
+  done
+done
+# AGENTS.md must lead to every kit, and the start page must be filled in.
+for kit in "${kits[@]}"; do
+  grep -qF "\`$kit/SKILL.md\`" "$work/$folder/AGENTS.md" || { echo "setup/AGENTS.md does not name $kit/SKILL.md" >&2; exit 1; }
+done
+grep -qF "$folder" "$work/$folder/START HERE.html" || { echo "The start page does not name $folder" >&2; exit 1; }
+# Every file the start page, AGENTS.md and the skills name must be in the folder.
+missing="$(cd "$work/$folder" && {
+  grep -oE '(src="|url\(")impact-[^"]+' "START HERE.html" | sed -e 's/.*"//' -e 's/%20/ /g'
+  grep -oE '`impact-[^`]+`' AGENTS.md | tr -d '`'
+  for kit in "${kits[@]}"; do
+    grep -oE '`[^` ]+/[^` ]*`' "$kit/SKILL.md" | tr -d '`' | grep -vE '^(png|svg)/$' | sed "s|^|$kit/|"
+  done
+} | while IFS= read -r path; do [ -e "$path" ] || echo "$path"; done)"
+[ -z "$missing" ] || { echo "$folder is missing: $missing" >&2; exit 1; }
+(cd "$work" && find "$folder" -type f | LC_ALL=C sort | zip -qX "$zip" -@)
+echo "built build/$(basename "$zip") ($(unzip -Z1 "$zip" | wc -l | tr -d ' ') files)"
