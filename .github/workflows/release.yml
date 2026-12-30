@@ -7,6 +7,10 @@ name: Publish the release
 #
 # The repository has its own tag, for example v1.2.0. It publishes the main
 # changelog entry, with no zip. The kit releases carry those.
+#
+# Releases in this repository are immutable: once published, a release takes no
+# more files. So Release Please makes the tag and a draft release, and this
+# workflow attaches the files to the draft before it publishes it.
 
 on:
   push:
@@ -32,7 +36,7 @@ jobs:
       - name: Checkout the tag
         uses: actions/checkout@v4
 
-      - name: Create or update the repository release
+      - name: Publish the repository release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
@@ -42,17 +46,22 @@ jobs:
           HAVE="$(jq -r '.["."]' .release-please-manifest.json)"
           echo "manifest=$HAVE want=$VERSION"
           test "$HAVE" = "$VERSION"
+          # Release Please makes the draft just after the tag. Give it a minute.
+          for _ in $(seq 12); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 5
+          done
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             # This version's section of the main changelog, without its heading.
             awk -v v="$VERSION" '
               /^## / { on = (index($0, "## " v " ") == 1 || index($0, "## [" v "]") == 1); next }
               on' CHANGELOG.md > notes.md
-            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+            gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md
           fi
           case "$VERSION" in
-            *-*) gh release edit "$TAG" --prerelease ;;
+            *-*) gh release edit "$TAG" --draft=false --prerelease ;;
             # A kit released at the same moment must not take the Latest label.
-            *)   gh release edit "$TAG" --latest ;;
+            *)   gh release edit "$TAG" --draft=false --latest ;;
           esac
 
   publish:
@@ -97,7 +106,7 @@ jobs:
           KIT: ${{ steps.vars.outputs.kit }}
         run: scripts/package.sh "$KIT"
 
-      - name: Create or update the GitHub release, and attach the files
+      - name: Attach the files, then publish the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
@@ -106,17 +115,29 @@ jobs:
           CHANNEL: ${{ steps.vars.outputs.channel }}
         run: |
           set -euo pipefail
+          # Release Please makes the draft just after the tag. Give it a minute.
+          for _ in $(seq 12); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 5
+          done
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             # This version's section of the kit's changelog, without its heading.
             awk -v v="$VERSION" '
               /^## / { on = (index($0, "## " v " ") == 1 || index($0, "## [" v "]") == 1); next }
               on' "$KIT/CHANGELOG.md" > notes.md
-            gh release create "$TAG" --verify-tag --title "$KIT: v$VERSION" --notes-file notes.md
+            gh release create "$TAG" --draft --verify-tag --title "$KIT: v$VERSION" --notes-file notes.md
           fi
-          if [ "$CHANNEL" = "beta" ]; then
-            gh release edit "$TAG" --prerelease
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != true ]; then
+            echo "::error::$TAG is already published, so it takes no more files. Release a new version."
+            exit 1
           fi
           gh release upload "$TAG" --clobber \
             "build/$KIT-v$VERSION.zip" \
             "build/$KIT-ai-skill-v$VERSION.zip" \
             "build/$KIT-ai-guide-v$VERSION.md"
+          # Publish last. The Latest label belongs to the repository release.
+          if [ "$CHANNEL" = "beta" ]; then
+            gh release edit "$TAG" --draft=false --prerelease
+          else
+            gh release edit "$TAG" --draft=false --latest=false
+          fi

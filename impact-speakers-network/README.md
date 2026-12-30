@@ -20,7 +20,7 @@ the icon out of the logo, and do not put the standalone icon into the logo.
 | Color values, fonts, sizes and rules | `isn-brand-guide.pdf` |
 | Exact values for design tools and code | `brand.tokens.json` |
 | Logos, colors, fonts and rules in one text file | `brand.yaml` |
-| Teach Claude, ChatGPT or another AI tool the brand | `impact-speakers-network-ai-skill-v….zip`, a separate download in the same release |
+| Teach Claude, ChatGPT or another AI tool the brand | `impact-speakers-network-ai-skill-v….zip`, or `impact-speakers-network-ai-guide-v….md` for tools that cannot load a skill. Separate downloads in the same release |
 | Font files | `fonts/` (see `fonts/README.txt`) |
 | Logo on a white or light background | `svg/isn-lockup-on-light.svg`, `png/lockup/isn-lockup-on-light-*.png` |
 | Logo on a navy or dark background | `svg/isn-lockup-on-dark.svg`, `png/lockup/isn-lockup-on-dark-*.png` |
