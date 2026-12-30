@@ -1,0 +1,83 @@
+name: Publish the release
+
+# Fires on the tag Release Please creates when its release PR is merged. Each kit
+# has its own tag, for example impact-speakers-network-v1.1.0, and each tag
+# publishes that kit only. A hyphen in the version (1.1.0-beta.1) makes it a
+# prerelease.
+
+on:
+  push:
+    tags:
+      - 'impact-membership-solutions-v*'
+      - 'impact-speakers-network-v*'
+      - 'impact-business-connect-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the tag
+        uses: actions/checkout@v4
+
+      - name: Work out the kit, version and channel
+        id: vars
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          KIT="${TAG%-v[0-9]*}"
+          VERSION="${TAG#"$KIT"-v}"
+          case "$VERSION" in
+            *-*) CHANNEL=beta ;;
+            *)   CHANNEL=stable ;;
+          esac
+          {
+            echo "kit=$KIT"
+            echo "version=$VERSION"
+            echo "channel=$CHANNEL"
+          } >> "$GITHUB_OUTPUT"
+          echo "$TAG -> $KIT $VERSION ($CHANNEL)"
+
+      - name: The manifest must match the tag
+        env:
+          KIT: ${{ steps.vars.outputs.kit }}
+          WANT: ${{ steps.vars.outputs.version }}
+        run: |
+          set -euo pipefail
+          HAVE="$(jq -r --arg kit "$KIT" '.[$kit]' .release-please-manifest.json)"
+          echo "manifest=$HAVE want=$WANT"
+          test "$HAVE" = "$WANT"
+
+      - name: Build and check the archive
+        env:
+          KIT: ${{ steps.vars.outputs.kit }}
+        run: scripts/package.sh "$KIT"
+
+      - name: Create or update the GitHub release, and attach the archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          KIT: ${{ steps.vars.outputs.kit }}
+          VERSION: ${{ steps.vars.outputs.version }}
+          CHANNEL: ${{ steps.vars.outputs.channel }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            # This version's section of the kit's changelog, without its heading.
+            awk -v v="$VERSION" '
+              /^## / { on = (index($0, "## " v " ") == 1 || index($0, "## [" v "]") == 1); next }
+              on' "$KIT/CHANGELOG.md" > notes.md
+            gh release create "$TAG" --verify-tag --title "$KIT: v$VERSION" --notes-file notes.md
+          fi
+          if [ "$CHANNEL" = "beta" ]; then
+            gh release edit "$TAG" --prerelease
+          fi
+          gh release upload "$TAG" "build/$KIT-v$VERSION.zip" --clobber

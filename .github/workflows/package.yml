@@ -1,0 +1,21 @@
+name: Package
+
+# Builds all three kits on every pull request, so a kit that cannot be packaged
+# is caught before it is merged and not after it is tagged.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build every kit
+        run: scripts/package.sh

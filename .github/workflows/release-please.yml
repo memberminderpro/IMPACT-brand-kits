@@ -1,0 +1,17 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    uses: memberminderpro/.github/.github/workflows/release-please.yml@main
+    with:
+      use_app_token: true
+    secrets: inherit
