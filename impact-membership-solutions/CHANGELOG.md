@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-membership-solutions-v1.1.0...impact-membership-solutions-v1.1.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ims,isn,ibc:** restore the kit and AI skill downloads missing from 1.1.0 ([#11](https://github.com/memberminderpro/IMPACT-brand-kits/issues/11)) ([482848b](https://github.com/memberminderpro/IMPACT-brand-kits/commit/482848bf921d78a2e409530e07afc7809e556eff))
+
 ## [1.1.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-membership-solutions-v1.0.0...impact-membership-solutions-v1.1.0) (2026-12-30)
 
 

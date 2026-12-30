@@ -4,6 +4,13 @@ Every change to the brand kits and the brand kit site. Each line starts with wha
 changed: **ims**, **isn**, **ibc** or **site**. Each kit also has its own changelog
 in its folder.
 
+## [1.1.1](https://github.com/memberminderpro/IMPACT-brand-kits/compare/v1.1.0...v1.1.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ims,isn,ibc:** restore the kit and AI skill downloads missing from 1.1.0 ([#11](https://github.com/memberminderpro/IMPACT-brand-kits/issues/11)) ([482848b](https://github.com/memberminderpro/IMPACT-brand-kits/commit/482848bf921d78a2e409530e07afc7809e556eff))
+
 ## [1.1.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/v1.0.0...v1.1.0) (2026-12-30)
 
 
