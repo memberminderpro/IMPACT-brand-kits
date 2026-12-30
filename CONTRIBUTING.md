@@ -75,11 +75,14 @@ numbers move separately: repository 1.4.0 can hold a kit that is still at 1.0.1.
 1. A `feat:` or `fix:` merge makes Release Please open or update one release PR.
    It lists the new version of the repository and of every kit that changed.
    Each version goes up once, by the largest change waiting.
-2. Merging the release PR creates a tag and a release for the repository and for
-   each of those kits. That merge is the maintainer's decision.
-3. Each kit tag builds that kit's zip, its AI skill zip and its AI guide, and
-   attaches them to the kit's release. The
-   repository release has the main changelog entry and no zip.
+2. Merging the release PR creates a tag and a draft release for the repository and
+   for each of those kits. That merge is the maintainer's decision.
+3. Each kit tag builds that kit's zip, its AI skill zip and its AI guide, attaches
+   them to the draft, and publishes it. The repository release has the main
+   changelog entry and no zip.
+
+A published release is locked: nobody can add or replace its files. If one is
+wrong, release a new version.
 
 Release Please owns the version numbers, the changelogs, the tags and
 `.release-please-manifest.json`. Do not edit them.
