@@ -1,0 +1,135 @@
+# Impact Speakers Network brand file
+#
+# File paths start at the top of the ISN brand kit folder
+# (impact-speakers-network/), where this file lives.
+# Exact colors, sizes and spacing: brand.tokens.json.
+#
+# meta, logo, color and typography follow the brand.yml format.
+# Everything under isn_rules is our own layout.
+
+meta:
+  name:
+    full: Impact Speakers Network
+    short: ISN
+  description: An Impact Membership Solutions brand
+  link:
+    home: https://impactspeakersnetwork.com/
+
+logo:
+  images:
+    on-dark:
+      path: svg/isn-lockup-on-dark.svg
+      alt: IMPACT Speakers Network, IMPACT Membership Solutions
+    on-light:
+      path: svg/isn-lockup-on-light.svg
+      alt: IMPACT Speakers Network, IMPACT Membership Solutions
+    icon:
+      path: icon/svg/isn-icon.svg
+      alt: Impact Speakers Network
+  # "light" is the file for light backgrounds, "dark" for dark backgrounds.
+  small: icon
+  medium:
+    light: on-light
+    dark: on-dark
+  large:
+    light: on-light
+    dark: on-dark
+
+color:
+  palette:
+    navy: "#121A36"
+    primary-blue: "#4FA3E0"
+    ice: "#A5D4F5"
+    violet: "#A78BFA"
+    accent-violet: "#7C6AF5"
+    light-ground: "#F2F8FC"
+    button-start: "#00578A"
+    button-end: "#4A29B2"
+    live: "#6EE7A8"
+  # The dark look is the default.
+  background: navy
+  foreground: "#F0F4FF"
+  primary: primary-blue
+  secondary: violet
+  light: light-ground
+  dark: navy
+
+typography:
+  fonts:
+    - family: Manrope
+      source: file
+      files:
+        - path: fonts/Manrope/Manrope[wght].ttf
+    - family: Bebas Neue
+      source: file
+      files:
+        - path: fonts/Bebas Neue/BebasNeue-Regular.ttf
+    - family: Cormorant Garamond
+      source: file
+      files:
+        - path: fonts/Cormorant Garamond/CormorantGaramond-Italic[wght].ttf
+          style: italic
+  base:
+    family: Manrope
+    weight: 400
+    size: 15px
+    line-height: 1.65
+  headings:
+    family: Manrope
+    weight: 700
+    line-height: 1.15
+
+# ---------------------------------------------------------------
+# Our own rules. Not part of the brand.yml format.
+# ---------------------------------------------------------------
+isn_rules:
+  company:
+    parent_brand: Impact Membership Solutions
+    company: Member Minder Pro, LLC
+    sister_brand: Impact Business Connect
+
+  logo:
+    layout: One official layout. The name over IMPACT MEMBERSHIP SOLUTIONS.
+    background: Pick the file by the background it sits on, never by the page's color scheme.
+    one_color_files:
+      use: One-color printing only.
+      white: svg/isn-lockup-mono-white.svg
+      navy: svg/isn-lockup-mono-navy.svg
+      black: svg/isn-lockup-mono-black.svg
+    clear_space: Half the logo's height, empty on every side.
+    minimum_width: {screen: 201px, print: 55mm}
+    below_minimum: Use the icon.
+    never:
+      - Stretch it, tilt it, change its colors or restack its lines.
+      - Type the logo out as text. The lettering is artwork.
+      - Swap the icon inside the logo with the standalone icon. Their padding differs.
+
+  icon:
+    rule: One version for every background. Corners stay square; phones round them.
+    small_sizes:
+      note: Separate drawings. Never shrink the large file.
+      px_48: icon/svg/isn-icon-small-48.svg
+      px_32: icon/svg/isn-icon-small-32.svg
+      px_16: icon/svg/isn-icon-small-16.svg
+    website_and_app_files: icon/web-and-app
+    social_profile_picture: social/isn-profile-picture.svg
+    one_color_mark:
+      use: One-color jobs only, such as engraving and stamps.
+      white: svg/isn-mark-mono-white.svg
+      navy: svg/isn-mark-mono-navy.svg
+      black: svg/isn-mark-mono-black.svg
+
+  color:
+    - Blue leads. Violet marks paid Enhanced profiles.
+    - Main buttons run from blue to violet, with white text.
+    - Text contrast is at least 4.5:1. Large text and graphics, 3:1.
+    - The website is dark by default. Light appears only when the visitor switches, and that choice is kept.
+
+  type:
+    - Headings and text are Manrope. H1 is weight 800; H2, H3, buttons and labels are 700; reading text is 400.
+    - Bebas Neue is for the logo, speaker names, plan titles and step numerals. Never running text.
+    - Cormorant Garamond is for quotes only, always italic.
+
+  layout:
+    - Buttons are pills.
+    - Cards are glass on navy with a thin light border.

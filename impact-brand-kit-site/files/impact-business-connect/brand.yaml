@@ -1,0 +1,137 @@
+# Impact Business Connect brand file
+#
+# File paths start at the top of the IBC brand kit folder
+# (impact-business-connect/), where this file lives.
+# Exact colors, sizes and spacing: brand.tokens.json.
+#
+# meta, logo, color and typography follow the brand.yml format.
+# Everything under ibc_rules is our own layout.
+
+meta:
+  name:
+    full: Impact Business Connect
+    short: IBC
+  description: An Impact Membership Solutions brand
+
+logo:
+  images:
+    on-dark:
+      path: svg/ibc-lockup-on-dark.svg
+      alt: IMPACT Business Connect, IMPACT Membership Solutions
+    on-light:
+      path: svg/ibc-lockup-on-light.svg
+      alt: IMPACT Business Connect, IMPACT Membership Solutions
+    icon:
+      path: icon/svg/ibc-icon.svg
+      alt: Impact Business Connect
+  # "light" is the file for light backgrounds, "dark" for dark backgrounds.
+  small: icon
+  medium:
+    light: on-light
+    dark: on-dark
+  large:
+    light: on-light
+    dark: on-dark
+
+color:
+  palette:
+    navy: "#031823"
+    verdigris: "#4FB8A9"
+    verdigris-light: "#9FE0D2"
+    sand-brass: "#D4AF6A"
+    verdigris-deep: "#1F6F68"
+    light-field: "#EDF3F1"
+    button-start: "#4FB8A9"
+    button-end: "#2E8F84"
+    live: "#6EE7A8"
+  # The dark look is the default.
+  background: navy
+  foreground: "#FFFEFA"
+  primary: verdigris
+  secondary: sand-brass
+  light: light-field
+  dark: navy
+
+typography:
+  fonts:
+    - family: Sora
+      source: file
+      files:
+        - path: fonts/Sora/Sora[wght].ttf
+    - family: DM Sans
+      source: file
+      files:
+        - path: fonts/DM Sans/DMSans[opsz,wght].ttf
+        - path: fonts/DM Sans/DMSans-Italic[opsz,wght].ttf
+          style: italic
+    - family: Newsreader
+      source: file
+      files:
+        - path: fonts/Newsreader/Newsreader-Italic[opsz,wght].ttf
+          style: italic
+  base:
+    family: DM Sans
+    weight: 400
+    size: 15px
+    line-height: 1.65
+  headings:
+    family: Sora
+    weight: 500
+    line-height: 1.15
+
+# ---------------------------------------------------------------
+# Our own rules. Not part of the brand.yml format.
+# ---------------------------------------------------------------
+ibc_rules:
+  company:
+    parent_brand: Impact Membership Solutions
+    company: Member Minder Pro, LLC
+    sister_brand: Impact Speakers Network
+
+  logo:
+    layout: One official layout. The name over IMPACT MEMBERSHIP SOLUTIONS.
+    background: Pick the file by the background it sits on, never by the page's color scheme.
+    one_color_files:
+      use: One-color printing only.
+      white: svg/ibc-lockup-mono-white.svg
+      ink: svg/ibc-lockup-mono-ink.svg
+      black: svg/ibc-lockup-mono-black.svg
+    clear_space: Half the logo's height, empty on every side.
+    minimum_width: {screen: 201px, print: 55mm}
+    below_minimum: Use the icon.
+    never:
+      - Stretch it, tilt it, change its colors or restack its lines.
+      - Type the logo out as text. The lettering is artwork.
+      - Swap the icon inside the logo with the standalone icon. Their padding differs.
+
+  icon:
+    rule: One version for every background. Corners stay square; phones round them.
+    small_sizes:
+      note: Separate drawings. Never shrink the large file.
+      px_48: icon/svg/ibc-icon-small-48.svg
+      px_32: icon/svg/ibc-icon-small-32.svg
+      px_16: icon/svg/ibc-icon-small-16.svg
+    website_and_app_files: icon/web-and-app
+    social_profile_picture: social/ibc-profile-picture.svg
+    one_color_mark:
+      use: One-color jobs only, such as engraving and stamps.
+      white: svg/ibc-mark-mono-white.svg
+      ink: svg/ibc-mark-mono-ink.svg
+      black: svg/ibc-mark-mono-black.svg
+
+  color:
+    - Verdigris leads. Sand brass is the second voice.
+    - Text on verdigris is navy.
+    - Verdigris marks business profiles. Sand brass marks Ignite listings.
+    - Text contrast is at least 4.5:1. Large text and graphics, 3:1.
+    - The website is dark by default. Light appears only when the visitor switches, and that choice is kept.
+
+  type:
+    - Headings, member names, plan titles and step numerals are Sora 500.
+    - Text is DM Sans. 400 for reading, 500 for second buttons, 700 for main buttons and capital labels.
+    - Newsreader is always italic. One accent line per heading, and quotes.
+    - Bebas Neue appears only in the logo.
+
+  layout:
+    - Buttons are pills.
+    - Cards are glass on navy with a thin verdigris border.
