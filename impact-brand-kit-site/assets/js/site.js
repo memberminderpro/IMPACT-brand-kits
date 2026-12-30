@@ -59,7 +59,7 @@
     b.addEventListener('click', function () {
       var from = b.dataset.copy === '#code' ? $('code', b.parentNode).textContent : b.dataset.copy;
       copyText(from).then(
-        function () { say(b.dataset.copy === '#code' ? 'Code copied' : 'Copied ' + from); },
+        function () { say(b.dataset.said || (b.dataset.copy === '#code' ? 'Code copied' : 'Copied ' + from)); },
         function () { say('Copying is blocked in this browser. Select the text and copy it.'); });
     });
   });
