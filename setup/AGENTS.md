@@ -9,6 +9,9 @@ words, do the file work yourself, and don't ask them to use a terminal.
 | IMPACT Speakers Network (ISN) | `impact-speakers-network/SKILL.md` |
 | IMPACT Business Connect (IBC) | `impact-business-connect/SKILL.md` |
 
+If a brand's folder isn't here, the person chose not to download that kit. The newest version of all three is at
+https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IMPACT-Brand-Kits.zip.
+
 ## For every request
 
 1. Work out which brand it is for. If the request doesn't say, ask that one question first.
@@ -19,5 +22,5 @@ words, do the file work yourself, and don't ask them to use a terminal.
    delete the brand files.
 5. Finish by saying where the file is and what the person still has to check or fill in.
 
-If they only ask whether the kits are ready, check that the three `SKILL.md` files open, say yes, and give one example
-of something they could ask for with each brand.
+If they only ask whether the kits are ready, check that the `SKILL.md` file of each brand in this folder opens,
+say yes, and give one example of something they could ask for with each one.

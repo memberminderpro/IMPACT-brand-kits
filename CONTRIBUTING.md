@@ -80,14 +80,22 @@ numbers move separately: repository 1.4.0 can hold a kit that is still at 1.0.1.
    for each of those kits. That merge is the maintainer's decision.
 3. Each kit tag builds that kit's zip, its AI skill zip and its AI guide, attaches
    them to the draft, and publishes it. The repository release has the main
-   changelog entry and `IMPACT-Brand-Kits.zip`: all three kits in one folder, with
-   the files in `setup`. Keep that file name, because people have the link.
+   changelog entry, `IMPACT-Brand-Kits.zip` (all three kits in one folder, with the
+   files in `setup`), and each kit's AI skill and guide under names without a version.
+   Keep those file names, because the README and the AI instructions link to them.
 
 A published release is locked: nobody can add or replace its files. If one is
 wrong, release a new version.
 
 Release Please owns the version numbers, the changelogs, the tags and
 `.release-please-manifest.json`. Do not edit them.
+
+## Instructions for AI tools
+
+The prompt at the top of the README sends AI tools to
+`docs/ai/agent-documentation.md`. They read it from `main`, so a change there works as
+soon as it is merged. Don't move or rename the file. `scripts/package.sh` checks that
+the file and download links in it, in the README and in `setup` lead to a real file.
 
 ## Build a zip on your computer
 

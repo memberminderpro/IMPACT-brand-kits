@@ -6,9 +6,9 @@ name: Publish the release
 # prerelease.
 #
 # The repository has its own tag, for example v1.2.0. It publishes the main
-# changelog entry and IMPACT-Brand-Kits.zip, all three kits in one folder. People
-# download that file from a link that always gives the Latest release, so its name
-# must not change.
+# changelog entry, IMPACT-Brand-Kits.zip with all three kits in one folder, and
+# each kit's AI skill and guide. People and AI tools download those files from links
+# that always give the Latest release, so their names must not change.
 #
 # Releases in this repository are immutable: once published, a release takes no
 # more files. So Release Please makes the tag and a draft release, and this
@@ -38,10 +38,10 @@ jobs:
       - name: Checkout the tag
         uses: actions/checkout@v4
 
-      - name: Build and check the one-folder download
+      - name: Build and check the downloads
         run: scripts/package.sh
 
-      - name: Attach the download, then publish the repository release
+      - name: Attach the downloads, then publish the repository release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
@@ -67,7 +67,7 @@ jobs:
             echo "::error::$TAG is already published, so it takes no more files. Release a new version."
             exit 1
           fi
-          gh release upload "$TAG" --clobber build/IMPACT-Brand-Kits.zip
+          gh release upload "$TAG" --clobber build/IMPACT-Brand-Kits.zip build/impact-*-skill.zip build/impact-*-guide.md
           case "$VERSION" in
             *-*) gh release edit "$TAG" --draft=false --prerelease ;;
             # A kit released at the same moment must not take the Latest label.

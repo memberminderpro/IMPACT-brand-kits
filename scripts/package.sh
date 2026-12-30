@@ -19,6 +19,9 @@
 #   build/IMPACT-Brand-Kits.zip          all three kits in one folder, with the
 #                                        files in setup/. An AI app that opens the
 #                                        folder finds its instructions there.
+#   build/<kit>-skill.zip, <kit>-guide.md  each kit's AI skill and guide again,
+#                                        under names without a version, so that a
+#                                        link to the Latest release always works.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -132,6 +135,18 @@ rm -f "$zip"
 mkdir -p "$work/$folder/For other AI tools"
 cp "$root/setup/AGENTS.md" "$root/setup/CLAUDE.md" "$work/$folder/"
 sed -e "s/@FOLDER@/$folder/g" -e "s/@VERSION@/$version/g" "$root/setup/START HERE.html" > "$work/$folder/START HERE.html"
+# The start page carries its own logo and fonts, so it still looks right for somebody
+# who keeps only one kit.
+(cd "$root" && perl -MMIME::Base64 -0pi -e '
+  my %type = (svg => "image/svg+xml", woff2 => "font/woff2");
+  s{(src="|url\(")(impact-[^"]+)"}{
+    my ($open, $path) = ($1, $2);
+    $path =~ s/%20/ /g;
+    my ($ext) = $path =~ /\.(\w+)$/;
+    open my $file, "<:raw", $path or die "The start page needs $path\n";
+    local $/;
+    $open . "data:" . ($type{$ext} // die "No type for $path\n") . ";base64," . encode_base64(<$file>, "") . "\""
+  }ge' "$work/$folder/START HERE.html")
 for kit in "${kits[@]}"; do
   kit_version="$(jq -er --arg kit "$kit" '.[$kit]' "$root/.release-please-manifest.json")"
   unzip -q "$build/$kit-v$kit_version.zip" -d "$work/$folder"
@@ -150,9 +165,10 @@ for kit in "${kits[@]}"; do
   grep -qF "\`$kit/SKILL.md\`" "$work/$folder/AGENTS.md" || { echo "setup/AGENTS.md does not name $kit/SKILL.md" >&2; exit 1; }
 done
 grep -qF "$folder" "$work/$folder/START HERE.html" || { echo "The start page does not name $folder" >&2; exit 1; }
-# Every file the start page, AGENTS.md and the skills name must be in the folder.
+[ "$(grep -oE '(src="|url\(")data:[a-z0-9/+]+;base64,.{100}' "$work/$folder/START HERE.html" | wc -l | tr -d ' ')" = 3 ] ||
+  { echo "The start page must carry its logo and two fonts" >&2; exit 1; }
+# Every file AGENTS.md and the skills name must be in the folder.
 missing="$(cd "$work/$folder" && {
-  grep -oE '(src="|url\(")impact-[^"]+' "START HERE.html" | sed -e 's/.*"//' -e 's/%20/ /g'
   grep -oE '`impact-[^`]+`' AGENTS.md | tr -d '`'
   for kit in "${kits[@]}"; do
     grep -oE '`[^` ]+/[^` ]*`' "$kit/SKILL.md" | tr -d '`' | grep -vE '^(png|svg)/$' | sed "s|^|$kit/|"
@@ -161,3 +177,34 @@ missing="$(cd "$work/$folder" && {
 [ -z "$missing" ] || { echo "$folder is missing: $missing" >&2; exit 1; }
 (cd "$work" && find "$folder" -type f | LC_ALL=C sort | zip -qX "$zip" -@)
 echo "built build/$(basename "$zip") ($(unzip -Z1 "$zip" | wc -l | tr -d ' ') files)"
+
+for kit in "${kits[@]}"; do
+  kit_version="$(jq -er --arg kit "$kit" '.[$kit]' "$root/.release-please-manifest.json")"
+  cp "$build/$kit-ai-skill-v$kit_version.zip" "$build/$kit-skill.zip"
+  cp "$build/$kit-ai-guide-v$kit_version.md" "$build/$kit-guide.md"
+done
+
+# Every link that people and AI tools follow must lead to a file in this repository
+# or to a file that the release workflow attaches to the repository release.
+downloads=" IMPACT-Brand-Kits.zip $(printf '%s-skill.zip %s-guide.md ' $(for kit in "${kits[@]}"; do echo "$kit" "$kit"; done))"
+repo=https://github.com/memberminderpro/IMPACT-brand-kits
+raw=https://raw.githubusercontent.com/memberminderpro/IMPACT-brand-kits/main
+docs=("$root/README.md" "$root/docs/ai/agent-documentation.md" "$root/setup/AGENTS.md" "$root/setup/START HERE.html")
+links="$(grep -ohE "($repo/(blob/main|releases/latest/download)|$raw)/[^] )|\"<>]+" "${docs[@]}" | sed 's/[.,]$//' | sort -u)"
+for need in "$raw/" "$repo/blob/main/docs/ai/agent-documentation.md" "$repo/releases/latest/download/IMPACT-Brand-Kits.zip"; do
+  grep -qF "$need" <<<"$links" || { echo "No link to $need in the instructions" >&2; exit 1; }
+done
+# The README also links to files by their path. ../../ leads to a GitHub page.
+links="$links
+$(grep -oE '(\]\(|src="|srcset=")[^)"#]+' "$root/README.md" | sed -E -e 's/^(\]\(|src(set)?=")//' -e 's/%20/ /g' | grep -vE '^(https?:|\.\./\.\./)' | sort -u | sed "s|^|$repo/blob/main/|")"
+while IFS= read -r link; do
+  case "$link" in
+    "$repo/releases/"*)
+      file="$build/${link##*/}"
+      [[ "$downloads" == *" ${link##*/} "* ]] || file=not-attached ;;
+    "$raw/"*)           file="$root/${link#"$raw"/}" ;;
+    *)                  file="$root/${link#"$repo"/blob/main/}" ;;
+  esac
+  [ -e "$file" ] || { echo "This link leads nowhere: $link" >&2; exit 1; }
+done <<<"$links"
+echo "checked $(wc -l <<<"$links" | tr -d ' ') links"

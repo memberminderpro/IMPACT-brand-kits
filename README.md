@@ -9,11 +9,27 @@
 
 **The approved logos, icons, colors, fonts and rules for the three IMPACT brands.**
 
-[Set up your computer](#set-up-your-computer) · [Download a kit](#download-a-kit) · [Find the right file](#find-the-right-file) · [What is in each kit](#what-is-in-each-kit) · [Use the kits](#use-the-kits) · [Teach your AI the brand](#teach-your-ai-the-brand) · [Contribute](#contribute)
-
 </div>
 
+## Train your AI on our brand kits
+
+Paste this into a new chat in the AI tool you use, and send it:
+
+```txt
+Read the agent documentation at https://github.com/memberminderpro/IMPACT-brand-kits/blob/main/docs/ai/agent-documentation.md and follow the instructions.
+```
+
+Your AI may ask you questions or give you more steps. That depends on your AI tool and how it is set up.
+
+**If your AI says it can't open the link,** download the guide for your brand, drag it into the chat, and ask for what you need: [IMPACT Membership Solutions](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-membership-solutions-guide.md) · [IMPACT Speakers Network](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-speakers-network-guide.md) · [IMPACT Business Connect](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-business-connect-guide.md)
+
+**If you only want the logos and fonts,** [download all three brand kits](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IMPACT-Brand-Kits.zip).
+
 ---
+
+The rest of this page is for people who want one file, one kit or the details.
+
+[The brands](#the-brands) · [Download a kit](#download-a-kit) · [Find the right file](#find-the-right-file) · [What is in each kit](#what-is-in-each-kit) · [Use the kits](#use-the-kits) · [Add a skill yourself](#add-a-skill-yourself) · [Contribute](#contribute)
 
 ## The brands
 
@@ -23,23 +39,9 @@
 | <img src="impact-speakers-network/icon/svg/isn-icon.svg" alt="" width="56"> | **Impact Speakers Network** (ISN) | [`impact-speakers-network/`](impact-speakers-network/) | [impactspeakersnetwork.com](https://impactspeakersnetwork.com/) |
 | <img src="impact-business-connect/icon/svg/ibc-icon.svg" alt="" width="56"> | **Impact Business Connect** (IBC) | [`impact-business-connect/`](impact-business-connect/) | |
 
-## Set up your computer
-
-The easy way to use the kits with an AI app. No GitHub account needed.
-
-1. **[Download the IMPACT brand kits](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IMPACT-Brand-Kits.zip)**. All three brands are in one folder.
-2. Open the download and drag the **IMPACT Brand Kits** folder into **Documents**. On a Mac, the folder may already be open in **Downloads**.
-3. Open **START HERE** in that folder. It shows how to point Claude, ChatGPT or another AI at the folder, and what to ask.
-
-If your AI app can already work with files on your computer, it can do all of this. Paste:
-
-> Download https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IMPACT-Brand-Kits.zip and unpack it into my Documents folder. Then read AGENTS.md in the new IMPACT Brand Kits folder and tell me when the brand kits are ready.
-
-The rest of this page is for people who want single files, one kit or an installed skill.
-
 ## Download a kit
 
-Each kit has its own releases and its own version number. Open the releases for the kit you need, take the newest one, and download the kit under **Assets**: the `.zip` with only the kit name and version. The `ai-skill` and `ai-guide` files there are for [AI tools](#teach-your-ai-the-brand).
+Each kit has its own releases and its own version number. Open the releases for the kit you need, take the newest one, and download the kit under **Assets**: the `.zip` with only the kit name and version. The `ai-skill` and `ai-guide` files there are for [AI tools](#add-a-skill-yourself).
 
 | Kit | Releases | What changed |
 |---|---|---|
@@ -47,7 +49,7 @@ Each kit has its own releases and its own version number. Open the releases for 
 | Impact Speakers Network | [All ISN releases](../../releases?q=impact-speakers-network&expanded=true) | [Changelog](impact-speakers-network/CHANGELOG.md) |
 | Impact Business Connect | [All IBC releases](../../releases?q=impact-business-connect&expanded=true) | [Changelog](impact-business-connect/CHANGELOG.md) |
 
-The repository has its own version too. It goes up when any kit, the brand kit site or the setup folder changes, and the [main changelog](CHANGELOG.md) says which one changed and how.
+The repository has its own version too. It goes up when any kit, the brand kit site or the AI setup changes, and the [main changelog](CHANGELOG.md) says which one changed and how.
 
 > [!TIP]
 > New to a brand? Open its brand guide PDF first. It shows the logos, colors, fonts, sizes and spacing in one document:
@@ -237,17 +239,21 @@ Send the PDF from the `print` folder. All colors are screen colors (RGB), so ask
 
 Insert the image from `email/` and set it to 200 × 43 px. The file is double that size so it stays sharp.
 
-## Teach your AI the brand
+## Add a skill yourself
+
+The [prompt at the top of this page](#train-your-ai-on-our-brand-kits) does this with you. These are the same steps by hand.
 
 Each brand has a skill: a small package that teaches Claude, ChatGPT or another AI tool to use the right logos, colors, fonts, layout and wording. Add one skill for each brand you work on.
 
-**1. Download it.** Open the newest release for the brand and look under **Assets**.
+**1. Download it.** These links always give the newest version.
 
-| Brand | Releases | Skill, for tools that load skills | Guide, for every other AI tool |
-|---|---|---|---|
-| Impact Membership Solutions | [IMS](../../releases?q=impact-membership-solutions&expanded=true) | `impact-membership-solutions-ai-skill-v….zip` | `impact-membership-solutions-ai-guide-v….md` |
-| Impact Speakers Network | [ISN](../../releases?q=impact-speakers-network&expanded=true) | `impact-speakers-network-ai-skill-v….zip` | `impact-speakers-network-ai-guide-v….md` |
-| Impact Business Connect | [IBC](../../releases?q=impact-business-connect&expanded=true) | `impact-business-connect-ai-skill-v….zip` | `impact-business-connect-ai-guide-v….md` |
+| Brand | For tools that load skills | For every other AI tool |
+|---|---|---|
+| Impact Membership Solutions | [Skill](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-membership-solutions-skill.zip) | [Guide](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-membership-solutions-guide.md) |
+| Impact Speakers Network | [Skill](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-speakers-network-skill.zip) | [Guide](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-speakers-network-guide.md) |
+| Impact Business Connect | [Skill](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-business-connect-skill.zip) | [Guide](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-business-connect-guide.md) |
+
+If a Mac shows a folder in Downloads instead of a zip, right-click the folder and choose **Compress**. Then use that zip.
 
 **2. Add it to your AI tool.**
 
