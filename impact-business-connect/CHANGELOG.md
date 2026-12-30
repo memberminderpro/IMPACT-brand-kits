@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-business-connect-v1.0.0...impact-business-connect-v1.1.0) (2026-12-30)
+
+
+### Features
+
+* **ims,isn,ibc:** add AI brand skills ([01233ea](https://github.com/memberminderpro/IMPACT-brand-kits/commit/01233ea9768ae642ef1abbb54eae3b2a0895249d))
+
 ## 1.0.0 (2026-12-29)
 
 First release of the Impact Business Connect brand kit.
