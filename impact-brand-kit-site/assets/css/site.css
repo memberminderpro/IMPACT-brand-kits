@@ -90,6 +90,8 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.02em}
 [data-brand="isn"] h1{font-weight:800;font-size:clamp(40px,5vw,66px)}
 [data-brand="ibc"] h1{font-size:clamp(38px,4.8vw,62px)}
 [data-brand="isn"] h2,[data-brand="ibc"] h2{font-size:clamp(28px,3vw,40px)}
+/* Home page hero only: the logo typeface on the word IMPACT. Not for use anywhere else. */
+.logo-word{font-family:"Bebas Neue",var(--head);font-weight:400;letter-spacing:.02em}
 .accent{display:block}
 [data-brand="ims"] .accent{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.03em;color:var(--serif)}
 [data-brand="ibc"] .accent{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--serif)}
