@@ -56,7 +56,7 @@ jobs:
         # A missing installation is the common retrofit failure. Let the next
         # step report it in words instead of a bare 404 from the API.
         continue-on-error: true
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -74,7 +74,7 @@ jobs:
           exit 1
 
       - name: Run Release Please
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         with:
           token: ${{ steps.app-token.outputs.token || secrets.RELEASE_PLEASE_TOKEN }}
           config-file: ${{ inputs.config_file }}
