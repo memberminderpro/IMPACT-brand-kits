@@ -14,9 +14,19 @@ The files in this folder are the source of truth, so use their values instead of
 - `brand.tokens.json`: exact sizes, spacing and roles. Read it for web pages, app screens and detailed layouts.
 - The logo, icon, social, email signature and font files listed below.
 
-If you were given only this text and not the files, get them from the brand kit at
-https://github.com/memberminderpro/IMPACT-brand-kits or ask for them. Until you have the real logo, leave a labeled
-space for it.
+The full kit has more: JPEG, PDF, print and one-color files, other sizes, and the brand guide PDF. When you need a file
+that is not in this folder:
+
+1. If this folder has a `kit-location.txt`, it gives the place of the full kit on this computer. Look there first.
+2. If not, or if the file isn't there, find it at
+   https://github.com/memberminderpro/IMPACT-brand-kits/tree/main/impact-business-connect and download only
+   what you need. The direct address of a file is
+   https://raw.githubusercontent.com/memberminderpro/IMPACT-brand-kits/main/impact-business-connect/ and its
+   path in that folder. Say which files you downloaded and where you saved them.
+3. If you can't download it, give the person the link to the file, so they can download it and add it to the chat.
+
+Do the same if you were given only this text and not the files. Until you have the real logo, leave a labeled space for
+it.
 
 ## How to work
 
