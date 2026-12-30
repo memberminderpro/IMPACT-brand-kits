@@ -253,6 +253,8 @@ Each brand has a skill: a small package that teaches Claude, ChatGPT or another 
 | Impact Speakers Network | [Skill](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-speakers-network-skill.zip) | [Guide](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-speakers-network-guide.md) |
 | Impact Business Connect | [Skill](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-business-connect-skill.zip) | [Guide](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/impact-business-connect-guide.md) |
 
+If a Mac shows a folder in Downloads instead of a zip, right-click the folder and choose **Compress**. Then use that zip.
+
 **2. Add it to your AI tool.**
 
 | Tool | What to do |

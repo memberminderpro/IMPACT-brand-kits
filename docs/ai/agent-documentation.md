@@ -81,6 +81,9 @@ Find the app you are running in. Give the person only the steps for that app. If
 | ChatGPT Business, Enterprise, Healthcare or Edu | The person does this. Click the skill link to download it, and don't open the zip. Open **Plugins**, then **Skills**, choose **Add**, then **Upload from your computer**, and pick the zip. A workspace admin may have to allow it first. |
 | ChatGPT on other plans, Gemini, Copilot and others | The person does this. Click the guide link to download it, then add that file to a project, or attach it to each new chat. Add the logo as well when the work needs one. |
 
+If a Mac shows a folder in **Downloads** instead of a zip, Safari has already opened the zip. Tell the person to
+right-click that folder, choose **Compress**, and pick the zip that this makes.
+
 These menus were checked in December 2026. If they look different, tell the person to look for "skills" in the app's
 settings.
 

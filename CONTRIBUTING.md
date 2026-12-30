@@ -95,7 +95,7 @@ Release Please owns the version numbers, the changelogs, the tags and
 The prompt at the top of the README sends AI tools to
 `docs/ai/agent-documentation.md`. They read it from `main`, so a change there works as
 soon as it is merged. Don't move or rename the file. `scripts/package.sh` checks that
-every link in it, in the README and in `setup` leads to a real file.
+the file and download links in it, in the README and in `setup` lead to a real file.
 
 ## Build a zip on your computer
 
