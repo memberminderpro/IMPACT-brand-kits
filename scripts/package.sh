@@ -19,6 +19,9 @@
 #   build/IMPACT-Brand-Kits.zip          all three kits in one folder, with the
 #                                        files in setup/. An AI app that opens the
 #                                        folder finds its instructions there.
+#   build/<kit>-skill.zip, <kit>-guide.md  each kit's AI skill and guide again,
+#                                        under names without a version, so that a
+#                                        link to the Latest release always works.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -161,3 +164,28 @@ missing="$(cd "$work/$folder" && {
 [ -z "$missing" ] || { echo "$folder is missing: $missing" >&2; exit 1; }
 (cd "$work" && find "$folder" -type f | LC_ALL=C sort | zip -qX "$zip" -@)
 echo "built build/$(basename "$zip") ($(unzip -Z1 "$zip" | wc -l | tr -d ' ') files)"
+
+for kit in "${kits[@]}"; do
+  kit_version="$(jq -er --arg kit "$kit" '.[$kit]' "$root/.release-please-manifest.json")"
+  cp "$build/$kit-ai-skill-v$kit_version.zip" "$build/$kit-skill.zip"
+  cp "$build/$kit-ai-guide-v$kit_version.md" "$build/$kit-guide.md"
+done
+
+# Every link that people and AI tools follow must lead to a file in this repository
+# or to a download this script made.
+repo=https://github.com/memberminderpro/IMPACT-brand-kits
+raw=https://raw.githubusercontent.com/memberminderpro/IMPACT-brand-kits/main
+docs=("$root/README.md" "$root/docs/ai/agent-documentation.md" "$root/setup/AGENTS.md" "$root/setup/START HERE.html")
+links="$(grep -ohE "($repo/(blob/main|releases/latest/download)|$raw)/[^] )|\"<>]+" "${docs[@]}" | sed 's/[.,]$//' | sort -u)"
+for need in "$raw/" "$repo/blob/main/docs/ai/agent-documentation.md" "$repo/releases/latest/download/IMPACT-Brand-Kits.zip"; do
+  grep -qF "$need" <<<"$links" || { echo "No link to $need in the instructions" >&2; exit 1; }
+done
+while IFS= read -r link; do
+  case "$link" in
+    "$repo/releases/"*) file="$build/${link##*/}" ;;
+    "$raw/"*)           file="$root/${link#"$raw"/}" ;;
+    *)                  file="$root/${link#"$repo"/blob/main/}" ;;
+  esac
+  [ -e "$file" ] || { echo "This link leads nowhere: $link" >&2; exit 1; }
+done <<<"$links"
+echo "checked $(wc -l <<<"$links" | tr -d ' ') links"
