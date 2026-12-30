@@ -6,8 +6,8 @@
   `feat/isn-event-banner`, `fix/ibc-signature-color`, `docs/print-notes`.
 - Open a pull request into `main`. Merges are squashed, so the PR title becomes
   the commit message.
-- Change one brand per pull request. The title goes into the changelog of every
-  kit whose folder the pull request touches.
+- Change one brand per pull request. The title goes into the main changelog and
+  into the changelog of every kit whose folder the pull request touches.
 
 ## Changing a kit
 
@@ -29,33 +29,53 @@ changelog. Write the title as the line you would be willing to publish:
 ```
 fix(ibc): correct the navy in the email signature
 feat(isn): add an event banner
+fix(site): repair the download links
 ```
 
 | Title | Use it for | Version |
 |---|---|---|
 | `fix:` | A wrong or broken file | 1.0.0 to 1.0.1 |
-| `feat:` | New files, sizes, colors or rules | 1.0.0 to 1.1.0 |
+| `feat:` | New files, sizes, colors, rules or site pages | 1.0.0 to 1.1.0 |
 | `feat!:` or `fix!:` | A replaced logo or color, or a renamed or removed file | 1.0.0 to 2.0.0 |
-| `docs:` `chore:` `ci:` `build:` `refactor:` `test:` `style:` | Everything that does not change a kit for its users | No release |
+| `docs:` `chore:` `ci:` `build:` `refactor:` `test:` `style:` | Everything that does not change a kit or the site for its users | No release |
 
-Scopes are `ims`, `isn` and `ibc`. The folder a change touches decides which kit
-gets the new version. The scope is for readers.
+The scope tells readers of the main changelog what changed. A title that makes a
+release must name it:
+
+| Scope | Folder |
+|---|---|
+| `ims` | `impact-membership-solutions` |
+| `isn` | `impact-speakers-network` |
+| `ibc` | `impact-business-connect` |
+| `site` | `impact-brand-kit-site`, when no kit changed |
+
+- The folder decides which kit gets the new version, not the scope.
+- When a kit change also updates the site's copy of the file, use the kit's scope.
+- If one change must touch several kits, name each one: `fix(ims,isn): ...`.
+- If a change touches no kit and not the site, use a type that makes no release.
+- If the pull request has only one commit, GitHub uses that commit's message as
+  the merged title, so it must follow the same rules.
 
 ## Versions and releases
 
-Each kit has its own version, changelog, tag and release:
+Each kit has its own version, which changes only when that kit changes. The
+repository has a version too, which changes when any kit or the site changes. The
+numbers move separately: repository 1.4.0 can hold a kit that is still at 1.0.1.
 
-| Kit | Changelog | Tag |
+| Version of | Changelog | Tag |
 |---|---|---|
+| The repository | `CHANGELOG.md`, every change with its brand | `v1.0.0` |
 | Impact Membership Solutions | `impact-membership-solutions/CHANGELOG.md` | `impact-membership-solutions-v1.0.0` |
 | Impact Speakers Network | `impact-speakers-network/CHANGELOG.md` | `impact-speakers-network-v1.0.0` |
 | Impact Business Connect | `impact-business-connect/CHANGELOG.md` | `impact-business-connect-v1.0.0` |
 
 1. A `feat:` or `fix:` merge makes Release Please open or update one release PR.
-   It lists the new version of every kit that changed.
-2. Merging the release PR creates a tag and a release for each of those kits.
-   That merge is the maintainer's decision.
-3. Each tag builds that kit's zip and attaches it to the release.
+   It lists the new version of the repository and of every kit that changed.
+   Each version goes up once, by the largest change waiting.
+2. Merging the release PR creates a tag and a release for the repository and for
+   each of those kits. That merge is the maintainer's decision.
+3. Each kit tag builds that kit's zip and attaches it to the kit's release. The
+   repository release has the main changelog entry and no zip.
 
 Release Please owns the version numbers, the changelogs, the tags and
 `.release-please-manifest.json`. Do not edit them.
@@ -78,5 +98,6 @@ The zips go to `build/`, which git ignores. The script needs `jq`, `zip` and
 | `pr-title` | Conventional Commit title |
 | `secret-scan` | No secrets in the files or the history |
 | `package` | All three kits build into a clean zip |
+| `title-scope` | A title that makes a release names the kit that changed, or `site` |
 
-The first three come from `memberminderpro/.github`. `package` lives here.
+The first three come from `memberminderpro/.github`. The other two live here.

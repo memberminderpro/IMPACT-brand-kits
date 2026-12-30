@@ -33,6 +33,8 @@ Each kit has its own releases and its own version number. Open the releases for 
 | Impact Speakers Network | [All ISN releases](../../releases?q=impact-speakers-network&expanded=true) | [Changelog](impact-speakers-network/CHANGELOG.md) |
 | Impact Business Connect | [All IBC releases](../../releases?q=impact-business-connect&expanded=true) | [Changelog](impact-business-connect/CHANGELOG.md) |
 
+The repository has its own version too. It goes up when any kit or the brand kit site changes, and the [main changelog](CHANGELOG.md) says which one changed and how.
+
 > [!TIP]
 > New to a brand? Open its brand guide PDF first. It shows the logos, colors, fonts, sizes and spacing in one document:
 > [IMS guide](impact-membership-solutions/ims-brand-guide.pdf) · [ISN guide](impact-speakers-network/isn-brand-guide.pdf) · [IBC guide](impact-business-connect/ibc-brand-guide.pdf)
@@ -234,6 +236,8 @@ To change a kit:
    | `feat(isn): add an event banner` | 1.0.0 becomes 1.1.0 |
    | `feat(ims)!: replace the one-line logo` | 1.0.0 becomes 2.0.0 |
    | `docs: explain the print files` | No new version |
+
+   The kit you changed gets the new version. The repository's own version goes up by the same kind of step.
 
 Version numbers, changelogs and releases are made automatically from those titles. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
 

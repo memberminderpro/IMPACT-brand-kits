@@ -4,10 +4,14 @@ name: Publish the release
 # has its own tag, for example impact-speakers-network-v1.1.0, and each tag
 # publishes that kit only. A hyphen in the version (1.1.0-beta.1) makes it a
 # prerelease.
+#
+# The repository has its own tag, for example v1.2.0. It publishes the main
+# changelog entry, with no zip. The kit releases carry those.
 
 on:
   push:
     tags:
+      - 'v[0-9]*'
       - 'impact-membership-solutions-v*'
       - 'impact-speakers-network-v*'
       - 'impact-business-connect-v*'
@@ -20,8 +24,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  repository:
+    name: repository
+    if: startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the tag
+        uses: actions/checkout@v4
+
+      - name: Create or update the repository release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          HAVE="$(jq -r '.["."]' .release-please-manifest.json)"
+          echo "manifest=$HAVE want=$VERSION"
+          test "$HAVE" = "$VERSION"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            # This version's section of the main changelog, without its heading.
+            awk -v v="$VERSION" '
+              /^## / { on = (index($0, "## " v " ") == 1 || index($0, "## [" v "]") == 1); next }
+              on' CHANGELOG.md > notes.md
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+          fi
+          case "$VERSION" in
+            *-*) gh release edit "$TAG" --prerelease ;;
+            # A kit released at the same moment must not take the Latest label.
+            *)   gh release edit "$TAG" --latest ;;
+          esac
+
   publish:
     name: publish
+    if: startsWith(github.ref_name, 'impact-')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the tag
