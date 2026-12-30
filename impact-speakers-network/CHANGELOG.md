@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-speakers-network-v1.1.1...impact-speakers-network-v1.2.0) (2026-12-30)
+
+
+### Features
+
+* **ibc,ims,isn:** show people what to ask their AI ([#19](https://github.com/memberminderpro/IMPACT-brand-kits/issues/19)) ([fd6fcef](https://github.com/memberminderpro/IMPACT-brand-kits/commit/fd6fcef60d8063fc8000fc11159c677cab8e3440))
+
 ## [1.1.1](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-speakers-network-v1.1.0...impact-speakers-network-v1.1.1) (2026-12-30)
 
 
