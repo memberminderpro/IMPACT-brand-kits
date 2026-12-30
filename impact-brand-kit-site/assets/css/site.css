@@ -295,6 +295,9 @@ html[data-brand="isn"] body,html[data-brand="ibc"] body{background:radial-gradie
 .code{margin-top:20px;border:1px solid var(--edge);border-radius:var(--r-chip);background:var(--card);overflow:hidden}
 .code pre{margin:0;padding:20px;overflow-x:auto;line-height:1.7;color:var(--fg)}
 .code .copy{padding:10px 20px;min-height:44px}
+.code--message{max-width:760px}
+.code--message pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+#train-your-ai h3+p{margin-top:10px}
 .sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
 .sizes>div{padding:26px;border:1px solid var(--edge);border-radius:var(--r-card);background:var(--card)}
 .sizes img{margin-bottom:22px;max-width:none}
