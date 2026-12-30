@@ -1,7 +1,7 @@
 ---
 name: impact-business-connect-brand
 description: >-
-  Apply the IMPACT Business Connect (IBC) brand: logos, colors, fonts and layout. Use this skill whenever someone writes, designs or reviews anything for IMPACT Business Connect or IBC, including business profiles, Ignite listings, flyers, social posts, emails, slides, documents, web pages, ads and images, even if they don't mention the brand or a style guide. Also use it for questions about IBC colors, fonts or logo files. Not for IMPACT Membership Solutions or IMPACT Speakers Network.
+  Apply the IMPACT Business Connect (IBC) brand: logos, colors, fonts and layout. Use this skill whenever someone writes, designs or reviews anything for IMPACT Business Connect or IBC, including business profiles, Ignite listings, flyers, social posts, emails, slides, documents, web pages, ads and images, even if they don't mention the brand or a style guide. Use it to check a web page, file, screenshot or draft against the IBC brand. Also use it for questions about IBC colors, fonts or logo files. Not for IMPACT Membership Solutions or IMPACT Speakers Network.
 ---
 
 # IMPACT Business Connect brand
@@ -135,3 +135,40 @@ font it has, and say so, because the person may need to change it before publish
 - No guessed web address, and nothing is described as official IBC voice or a slogan.
 - No invented facts. Every gap is marked.
 - You said what you assumed or replaced.
+
+## Check something that already exists
+
+People use this before something goes live, when a designer or developer says it's done, or when they review a flyer,
+slides, an email or a post. Work out how exact you can be, because it depends on what they give you:
+
+| They give you | How exact the check is |
+|---|---|
+| A web address, live or test site | The most exact. Read the page's code and styles for the real colors, fonts, sizes and logo files. If you get only the page's text, check the words, say that you couldn't check the design, and ask for a screenshot. If it needs a sign-in, ask for a file or a screenshot. |
+| A code, text, Word or slide file | Exact for the words, and for the colors and fonts set in the file |
+| A PDF | Good for logo choice, layout and words. Exact for colors and fonts only if you can read them from the file. |
+| A screenshot or photo | Good for logo choice, layout and words. Colors, fonts and sizes are estimates: say so. |
+| A link to a design tool, such as Canva | Open it if you can. If not, ask for a PDF of it. |
+
+1. Compare it with the rules here and in `brand.yaml`. For a web page, use `brand.tokens.json` too. Look at the logo,
+   colors and contrast, fonts, layout and words.
+2. Start with the result in one sentence. Then list the problems, worst first. For each one give what breaks the rule,
+   where it is, and the fix with the exact value or file.
+3. Report a broken rule only when a rule here or in the kit files says so. Put your own suggestions in a separate, short
+   list.
+4. Say what you could not check, and why.
+
+- IBC has no approved voice guide, so don't report tone as a broken rule. You can offer a suggestion.
+- This is a review. Don't change the original unless they ask you to.
+- If the piece belongs to a sister brand, say so, and don't judge it by these rules.
+
+## When someone asks what you can do
+
+Also use this when they have just added this skill or don't know what to ask. Explain each of these in plain words: when
+it helps, what to give you, what they get back, and a prompt to copy. Offer only what you can do in this app.
+
+- **Check something:** "Check this file against the IMPACT Business Connect brand. List only the problems, worst first." They
+  attach the file, or put a web address in place of "this file".
+- **Make something:** "Make a post for IMPACT Business Connect about a member's business. Ask me for the facts you need."
+- **Write or fix the words:** "Fix this text so it follows the IMPACT Business Connect brand, and tell me what you changed."
+  You check the name, the facts and plain wording, not the tone.
+- **Answer a question:** "Which IMPACT Business Connect logo do I use on a white background, and how small can it be?"

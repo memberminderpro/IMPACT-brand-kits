@@ -25,6 +25,19 @@ Your AI may ask you questions or give you more steps. That depends on your AI to
 
 **If you only want the logos and fonts,** [download all three brand kits](https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IMPACT-Brand-Kits.zip).
 
+## What to ask your AI
+
+Copy a line, change the details, and send it. If you change the brand in the first one, change the web address too.
+
+| When you want to | Send this | What you get |
+|---|---|---|
+| **Check something** before it goes live, or when someone says it's done | `Check https://www.impactmembershipsolutions.com/ against the IMPACT Membership Solutions brand. List only the problems, worst first.` | What breaks a brand rule, where it is and how to fix it. It is a review only. |
+| **Make something:** a post, flyer, email, slides or web page | `Make a one-page flyer for IMPACT Speakers Network about [topic]. Ask me for any facts you need.` | A draft in the brand's colors, fonts and layout, and a note of what you need to fill in |
+| **Write or fix the words** | `Fix this text so it follows the IMPACT Membership Solutions brand, and tell me what you changed: [paste the text]` | A corrected version and a short list of the changes |
+| **Ask a quick question** | `Which IMPACT Business Connect logo do I use on a white background, and how small can it be?` | The answer, with the file or the exact value |
+
+**What you can give it to check:** a web address, a file, a screenshot or pasted text. A web address is the most exact if your AI can read the page's real colors, fonts and sizes. From a screenshot, those are estimates. If the page needs a sign-in or your AI can't open it, attach a file or a screenshot.
+
 ---
 
 The rest of this page is for people who want one file, one kit or the details.
@@ -270,6 +283,8 @@ Upload the zip as it is. Unzip it only for Claude Code and Codex. The menus abov
 **3. Try it.** Name the brand in your request:
 
 > Write a LinkedIn post for IMPACT Speakers Network about our next open call, and make an image to go with it.
+
+There are more examples in [What to ask your AI](#what-to-ask-your-ai).
 
 Check the result before you publish it. AI tools make mistakes, and some cannot install the brand fonts. When a kit gets a new version, download the skill again and replace the old one.
 
