@@ -4,6 +4,13 @@ Every change to the brand kits and the brand kit site. Each line starts with wha
 changed: **ims**, **isn**, **ibc** or **site**. Each kit also has its own changelog
 in its folder.
 
+## [1.5.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/v1.4.0...v1.5.0) (2026-12-30)
+
+
+### Features
+
+* **ibc,ims,isn:** show people what to ask their AI ([#19](https://github.com/memberminderpro/IMPACT-brand-kits/issues/19)) ([fd6fcef](https://github.com/memberminderpro/IMPACT-brand-kits/commit/fd6fcef60d8063fc8000fc11159c677cab8e3440))
+
 ## [1.4.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/v1.3.0...v1.4.0) (2026-12-30)
 
 
