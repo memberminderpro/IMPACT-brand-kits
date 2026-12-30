@@ -4,6 +4,13 @@ Every change to the brand kits and the brand kit site. Each line starts with wha
 changed: **ims**, **isn**, **ibc** or **site**. Each kit also has its own changelog
 in its folder.
 
+## [1.2.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/v1.1.1...v1.2.0) (2026-12-30)
+
+
+### Features
+
+* **setup:** add one download that sets up all three kits for AI apps ([#13](https://github.com/memberminderpro/IMPACT-brand-kits/issues/13)) ([1fe037c](https://github.com/memberminderpro/IMPACT-brand-kits/commit/1fe037c117a1fbdfb79eebcbaa52f511cae06d09))
+
 ## [1.1.1](https://github.com/memberminderpro/IMPACT-brand-kits/compare/v1.1.0...v1.1.1) (2026-12-30)
 
 
