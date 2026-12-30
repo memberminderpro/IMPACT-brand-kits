@@ -9,7 +9,7 @@
 
 **The approved logos, icons, colors, fonts and rules for the three IMPACT brands.**
 
-[Download a kit](#download-a-kit) · [Find the right file](#find-the-right-file) · [What is in each kit](#what-is-in-each-kit) · [Use the kits](#use-the-kits) · [Contribute](#contribute)
+[Download a kit](#download-a-kit) · [Find the right file](#find-the-right-file) · [What is in each kit](#what-is-in-each-kit) · [Use the kits](#use-the-kits) · [Teach your AI the brand](#teach-your-ai-the-brand) · [Contribute](#contribute)
 
 </div>
 
@@ -25,7 +25,7 @@
 
 ## Download a kit
 
-Each kit has its own releases and its own version number. Open the releases for the kit you need, take the newest one, and download the `.zip` under **Assets**.
+Each kit has its own releases and its own version number. Open the releases for the kit you need, take the newest one, and download the kit under **Assets**: the `.zip` with only the kit name and version. The `ai-skill` and `ai-guide` files there are for [AI tools](#teach-your-ai-the-brand).
 
 | Kit | Releases | What changed |
 |---|---|---|
@@ -91,6 +91,7 @@ impact-membership-solutions/
 ├── ims-brand-guide.pdf     start here
 ├── brand.tokens.json       exact values for design tools and code
 ├── brand.yaml              logos, colors, fonts and rules in one text file
+├── ai-skill/               instructions for AI tools, with their own download
 ├── ims-logos/
 │   ├── A-one-line/         for websites and wide spaces
 │   ├── B-two-line/         for narrow or small spaces
@@ -120,6 +121,7 @@ impact-speakers-network/
 ├── isn-brand-guide.pdf     start here
 ├── brand.tokens.json       exact values for design tools and code
 ├── brand.yaml              logos, colors, fonts and rules in one text file
+├── ai-skill/               instructions for AI tools, with their own download
 ├── svg/                    logos and one-color mark
 ├── png/                    logos and one-color mark, transparent
 ├── jpeg/                   logos and one-color mark, with a background
@@ -150,6 +152,7 @@ impact-business-connect/
 ├── ibc-brand-guide.pdf     start here
 ├── brand.tokens.json       exact values for design tools and code
 ├── brand.yaml              logos, colors, fonts and rules in one text file
+├── ai-skill/               instructions for AI tools, with their own download
 ├── svg/                    logos and one-color mark
 ├── png/                    logos and one-color mark, transparent
 ├── jpeg/                   logos and one-color mark, with a background
@@ -219,6 +222,39 @@ Send the PDF from the `print` folder. All colors are screen colors (RGB), so ask
 ### In email signatures (ISN and IBC)
 
 Insert the image from `email/` and set it to 200 × 43 px. The file is double that size so it stays sharp.
+
+## Teach your AI the brand
+
+Each brand has a skill: a small package that teaches Claude, ChatGPT or another AI tool to use the right logos, colors, fonts, layout and wording. Add one skill for each brand you work on.
+
+**1. Download it.** Open the newest release for the brand and look under **Assets**.
+
+| Brand | Releases | Skill, for tools that load skills | Guide, for every other AI tool |
+|---|---|---|---|
+| Impact Membership Solutions | [IMS](../../releases?q=impact-membership-solutions&expanded=true) | `impact-membership-solutions-ai-skill-v….zip` | `impact-membership-solutions-ai-guide-v….md` |
+| Impact Speakers Network | [ISN](../../releases?q=impact-speakers-network&expanded=true) | `impact-speakers-network-ai-skill-v….zip` | `impact-speakers-network-ai-guide-v….md` |
+| Impact Business Connect | [IBC](../../releases?q=impact-business-connect&expanded=true) | `impact-business-connect-ai-skill-v….zip` | `impact-business-connect-ai-guide-v….md` |
+
+**2. Add it to your AI tool.**
+
+| Tool | What to do |
+|---|---|
+| **Claude** | Turn on code execution under **Settings > Capabilities**. Open **Plugins**, choose **Add**, then **Upload plugin**, and pick the skill zip. If your sidebar has **Customize** instead, go to **Customize > Skills > + > Create skill > Upload a skill**. |
+| **ChatGPT** Business, Enterprise, Healthcare or Edu | Open **Plugins**, then the **Skills** tab. Choose **Add**, then **Upload from your computer**, and pick the skill zip. A workspace admin may need to allow uploads first. |
+| **ChatGPT** on other plans, Gemini, Copilot and others | Attach the guide to a chat, or add it to a project's files or instructions. Attach the logo you need as well. |
+| **Claude Code** | Unzip the skill into `~/.claude/skills/`, or into `.claude/skills/` in one project. |
+| **Codex** | Unzip the skill into `~/.agents/skills/`, or into `.agents/skills/` in one project. |
+
+Upload the zip as it is. Unzip it only for Claude Code and Codex. The menus above were checked in December 2026 and can change.
+
+**3. Try it.** Name the brand in your request:
+
+> Write a LinkedIn post for IMPACT Speakers Network about our next open call, and make an image to go with it.
+
+Check the result before you publish it. AI tools make mistakes, and some cannot install the brand fonts. When a kit gets a new version, download the skill again and replace the old one.
+
+> [!NOTE]
+> Impact Speakers Network and Impact Business Connect have no approved voice guide yet. Their skills cover the look of the brand and keep the wording plain.
 
 ## Contribute
 

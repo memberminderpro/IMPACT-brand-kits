@@ -92,12 +92,12 @@ jobs:
           echo "manifest=$HAVE want=$WANT"
           test "$HAVE" = "$WANT"
 
-      - name: Build and check the archive
+      - name: Build and check the archives
         env:
           KIT: ${{ steps.vars.outputs.kit }}
         run: scripts/package.sh "$KIT"
 
-      - name: Create or update the GitHub release, and attach the archive
+      - name: Create or update the GitHub release, and attach the files
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
@@ -116,4 +116,7 @@ jobs:
           if [ "$CHANNEL" = "beta" ]; then
             gh release edit "$TAG" --prerelease
           fi
-          gh release upload "$TAG" "build/$KIT-v$VERSION.zip" --clobber
+          gh release upload "$TAG" --clobber \
+            "build/$KIT-v$VERSION.zip" \
+            "build/$KIT-ai-skill-v$VERSION.zip" \
+            "build/$KIT-ai-guide-v$VERSION.md"

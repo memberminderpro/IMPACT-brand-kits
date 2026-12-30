@@ -20,6 +20,7 @@ the icon out of the logo, and do not put the standalone icon into the logo.
 | Color values, fonts, sizes and rules | `ibc-brand-guide.pdf` |
 | Exact values for design tools and code | `brand.tokens.json` |
 | Logos, colors, fonts and rules in one text file | `brand.yaml` |
+| Teach Claude, ChatGPT or another AI tool the brand | `impact-business-connect-ai-skill-v….zip`, a separate download in the same release |
 | Font files | `fonts/` (see `fonts/README.txt`) |
 | Logo on a white or light background | `svg/ibc-lockup-on-light.svg`, `png/lockup/ibc-lockup-on-light-*.png` |
 | Logo on a dark background | `svg/ibc-lockup-on-dark.svg`, `png/lockup/ibc-lockup-on-dark-*.png` |
