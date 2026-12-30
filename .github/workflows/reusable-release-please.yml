@@ -1,0 +1,82 @@
+name: Release Please (reusable)
+
+# Copied from memberminderpro/.github, which is private. A public repository
+# cannot call a workflow in a private one, so carry later changes over by hand.
+#
+# Reusable: called from a repository's own workflow, which is four lines.
+#
+#   jobs:
+#     release:
+#       uses: ./.github/workflows/reusable-release-please.yml
+#       secrets: inherit
+#
+# The app identity is not optional in the org. Pull requests and tags created
+# with GITHUB_TOKEN do not trigger other workflows, so CI would never run on the
+# release PR and the tag would not start the publish job. The org also blocks
+# Actions from opening pull requests.
+#
+# Personal repositories pass use_app_token: false and RELEASE_PLEASE_TOKEN.
+
+on:
+  workflow_call:
+    inputs:
+      config_file:
+        description: Release Please config path in the calling repository.
+        type: string
+        required: false
+        default: release-please-config.json
+      manifest_file:
+        description: Manifest path in the calling repository.
+        type: string
+        required: false
+        default: .release-please-manifest.json
+      target_branch:
+        description: Branch Release Please releases from.
+        type: string
+        required: false
+        default: main
+      use_app_token:
+        description: Use the GitHub App identity (RELEASE_APP_ID + RELEASE_APP_PRIVATE_KEY).
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    name: release-please
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        if: ${{ inputs.use_app_token }}
+        # A missing installation is the common retrofit failure. Let the next
+        # step report it in words instead of a bare 404 from the API.
+        continue-on-error: true
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Check that a release identity is available
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          FALLBACK: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "$APP_TOKEN" ] || [ -n "$FALLBACK" ]; then
+            exit 0
+          fi
+          echo "::error::Release Please has no identity to run as. Add this repository to the Release App's installation (organization settings, GitHub Apps, the app, Repository access), or set a RELEASE_PLEASE_TOKEN repository secret and call this workflow with use_app_token: false."
+          exit 1
+
+      - name: Run Release Please
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ steps.app-token.outputs.token || secrets.RELEASE_PLEASE_TOKEN }}
+          config-file: ${{ inputs.config_file }}
+          manifest-file: ${{ inputs.manifest_file }}
+          target-branch: ${{ inputs.target_branch }}

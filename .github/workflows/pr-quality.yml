@@ -12,5 +12,5 @@ permissions:
 
 jobs:
   quality:
-    uses: memberminderpro/.github/.github/workflows/pr-quality.yml@main
+    uses: ./.github/workflows/reusable-pr-quality.yml
     secrets: inherit
