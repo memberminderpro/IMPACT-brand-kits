@@ -4,8 +4,12 @@
   "include-v-in-tag": true,
   "include-component-in-tag": true,
   "separate-pull-requests": false,
+  "bootstrap-sha": "fd2d4cc3cfc9f99091f69856acc979a83de6b5df",
   "changelog-path": "CHANGELOG.md",
   "packages": {
+    ".": {
+      "include-component-in-tag": false
+    },
     "impact-membership-solutions": {
       "component": "impact-membership-solutions"
     },

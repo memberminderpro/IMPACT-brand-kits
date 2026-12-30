@@ -1,0 +1,35 @@
+name: Title scope
+
+# The main changelog says which brand changed by the scope in the title. This
+# checks that a title that makes a release names the kit that changed, or site.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title-scope:
+    name: title-scope
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare the title with the changed folders
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git -c core.quotePath=false diff --name-only --no-renames "$BASE...$HEAD" > "$RUNNER_TEMP/files"
+          scripts/check-title.sh "$TITLE" < "$RUNNER_TEMP/files"
+          # With a single commit, the squash merge uses the commit's subject.
+          if [ "$(git rev-list --count "$BASE..$HEAD")" = 1 ]; then
+            scripts/check-title.sh "$(git log -1 --format=%s "$HEAD")" < "$RUNNER_TEMP/files"
+          fi
