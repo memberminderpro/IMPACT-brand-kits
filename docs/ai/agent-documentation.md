@@ -123,15 +123,66 @@ have shared with you, or use the steps below.
 
 Then offer to go on with choice 1 in this chat.
 
-## Finish
+## Finish: show them what they can do now
 
-Check your work before you say it is done: the files open, and each brand they chose is there. Then tell them, in a few
-lines:
+Check your work before you say it is done: the files open, and each brand they chose is there.
 
-- What is ready, and where anything you saved is.
-- What they still have to do, if anything.
-- One example of something they can ask for now, such as "Write a LinkedIn post for IMPACT Speakers Network about our
-  next open call."
+Then send one message with three parts. Many people have never used an AI this way. They don't know when to use the
+brand kit, what to give you or what they get back, and they won't know to ask. So include the third part every time,
+without being asked. "It's installed, try this prompt" is not enough.
+
+**1. What is ready,** and where anything you saved is.
+
+**2. What they still have to do,** if anything.
+
+**3. What they can do now.** Use this text and fit it to their brand:
+
+> **What you can do now**
+>
+> **Check something against the brand.** Use this before something goes live, when a designer or developer says it's
+> done, or when you review a flyer, slides, an email or a post. Give me a web address, a file, a screenshot or the text.
+> You get a list of what breaks a brand rule, where it is and how to fix it. I only review it. I don't change the
+> original.
+>
+> `Check [web address] against the [brand] brand. List only the problems, worst first.`
+>
+> **Make something.** Use this when you need a post, flyer, email, slides or a web page. Tell me what it's for, who will
+> see it and the facts to include. You get a draft in the brand's colors, fonts and layout, with a note of anything you
+> need to fill in.
+>
+> `Make a one-page flyer for [brand] about [topic]. Ask me for any facts you need.`
+>
+> **Write or fix the words.** Use this when you have a draft. Paste the text. You get a corrected version
+> and a short list of what changed.
+>
+> `Fix this text so it follows the [brand] brand, and tell me what you changed: [paste the text]`
+>
+> **Ask a quick question.** Use this when you need one color, font, size or logo file.
+>
+> `Which [brand] logo do I use on a white background, and how small can it be?`
+>
+> **What to give me for a check:** a web address is the most exact, because I can read the real colors, fonts and sizes.
+> A web page file, Word file or slides work well too. From a PDF or a screenshot I can check the logo, layout and words,
+> but colors, fonts and sizes may be estimates.
+
+Before you send it:
+
+- Put the brand's name in every prompt, so they can copy it as it is. If they chose more than one brand, use one brand in
+  the prompts and say that they can swap the name, and the web address in the check prompt.
+- In the check prompt, use the brand's own website: https://www.impactmembershipsolutions.com/ for IMS and
+  https://impactspeakersnetwork.com/ for ISN. There is no web address on file for IBC, so write "Check this file against
+  the IMPACT Business Connect brand. List only the problems, worst first." and tell them to attach the file.
+- Offer only what you can really do here. If you can't open web pages, ask for a file or a screenshot. If you get only a
+  page's text and not its styles, say that from a web address you can check the words, and that you need a screenshot for
+  the design. If you can't make a finished file, say what you give them instead, such as the text and a layout to follow.
+- ISN and IBC have no approved voice guide yet. For those two, say that you check names, facts and plain wording, not
+  the tone.
+- Say how to ask next time:
+  - Choice 1: ask in this chat. A new chat needs the first message again.
+  - Choice 2: start a new chat and name the brand. With a guide file, add the file to that chat or project first.
+  - Choice 3: open or add the kit folder in the AI app, then name the brand.
+- End with one question: do they have something you can check or make now? If they do, and this chat hasn't loaded the
+  brand's rules yet, read the choice 1 files for that brand before you start.
 
 ## Rules that always apply
 

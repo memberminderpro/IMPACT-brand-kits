@@ -22,5 +22,9 @@ https://github.com/memberminderpro/IMPACT-brand-kits/releases/latest/download/IM
    delete the brand files.
 5. Finish by saying where the file is and what the person still has to check or fill in.
 
-If they only ask whether the kits are ready, check that the `SKILL.md` file of each brand in this folder opens,
-say yes, and give one example of something they could ask for with each one.
+## If they ask whether the kits are ready, or what they can do
+
+Check that the `SKILL.md` file of each brand in this folder opens, and say which brands are ready. Then show them what
+they can do now, even if they didn't ask, because they may not know. Follow "When someone asks what you can do" in one
+brand's `SKILL.md`, and offer the same for the others. The prompts differ by brand, so take each one from that brand's
+own `SKILL.md`. End by asking whether they have something you can check or make now.

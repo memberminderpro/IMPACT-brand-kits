@@ -297,7 +297,11 @@ html[data-brand="isn"] body,html[data-brand="ibc"] body{background:radial-gradie
 .code .copy{padding:10px 20px;min-height:44px}
 .code--message{max-width:760px}
 .code--message pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
-#train-your-ai h3+p{margin-top:10px}
+#train-your-ai h3+p,#ask-your-ai h3+p{margin-top:10px}
+.how--ask{row-gap:48px}
+.how--ask .code+p{margin-top:14px}
+.ask-give{margin-top:56px}
+.ask-give ul{margin-top:10px}
 .sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
 .sizes>div{padding:26px;border:1px solid var(--edge);border-radius:var(--r-card);background:var(--card)}
 .sizes img{margin-bottom:22px;max-width:none}
