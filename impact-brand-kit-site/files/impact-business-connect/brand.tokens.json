@@ -1,0 +1,1292 @@
+{
+  "$description": "Impact Business Connect design tokens. Format: Design Tokens 2025.10. Values from the IBC brand kit in Paper. Paper calls the verdigris-* colors violet-*, a name kept from the sister brand. Logos and usage rules are in brand.yaml.",
+  "color": {
+    "$type": "color",
+    "navy": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.0941,
+          0.1373
+        ],
+        "hex": "#031823"
+      },
+      "$description": "Main dark ground",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-base"
+        }
+      }
+    },
+    "verdigris": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3098,
+          0.7216,
+          0.6627
+        ],
+        "hex": "#4fb8a9"
+      },
+      "$description": "Buttons, business profiles. Text on it is navy",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-secondary"
+        }
+      }
+    },
+    "verdigris-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6235,
+          0.8784,
+          0.8235
+        ],
+        "hex": "#9fe0d2"
+      },
+      "$description": "Accent text on navy",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-tertiary"
+        }
+      }
+    },
+    "sand-brass": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.6863,
+          0.4157
+        ],
+        "hex": "#d4af6a"
+      },
+      "$description": "Second voice, Ignite listings",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-primary"
+        }
+      }
+    },
+    "verdigris-deep": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.4353,
+          0.4078
+        ],
+        "hex": "#1f6f68"
+      },
+      "$description": "Accents on light"
+    },
+    "light-field": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.9529,
+          0.9451
+        ],
+        "hex": "#edf3f1"
+      },
+      "$description": "Light ground",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-light-field"
+        }
+      }
+    },
+    "button-start": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3098,
+          0.7216,
+          0.6627
+        ],
+        "hex": "#4fb8a9"
+      },
+      "$description": "Main button, start",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-btn-start"
+        }
+      }
+    },
+    "button-end": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.5608,
+          0.5176
+        ],
+        "hex": "#2e8f84"
+      },
+      "$description": "Main button, end",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-btn-end"
+        }
+      }
+    },
+    "live": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.9059,
+          0.6588
+        ],
+        "hex": "#6ee7a8"
+      },
+      "$description": "Live status",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "paper": "--color-live"
+        }
+      }
+    },
+    "dark": {
+      "$description": "The default look",
+      "field": {
+        "$value": "{color.navy}",
+        "$description": "Page ground",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-field"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9961,
+            0.9804
+          ],
+          "hex": "#fffefa"
+        },
+        "$description": "Headings, text",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-ink"
+          }
+        }
+      },
+      "ink-mid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7804,
+            0.8196,
+            0.8431
+          ],
+          "hex": "#c7d1d7"
+        },
+        "$description": "Paragraphs",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-ink-mid"
+          }
+        }
+      },
+      "ink-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.7569,
+            0.7882
+          ],
+          "hex": "#b4c1c9"
+        },
+        "$description": "Quiet notes",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-ink-soft"
+          }
+        }
+      },
+      "glass": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.06,
+          "hex": "#ffffff"
+        },
+        "$description": "Cards",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-glass"
+          }
+        }
+      },
+      "glass-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.1,
+          "hex": "#ffffff"
+        },
+        "$description": "Second buttons, pills",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-glass-strong"
+          }
+        }
+      },
+      "edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6235,
+            0.8784,
+            0.8235
+          ],
+          "alpha": 0.22,
+          "hex": "#9fe0d2"
+        },
+        "$description": "Card border",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-edge"
+          }
+        }
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.15,
+          "hex": "#ffffff"
+        },
+        "$description": "Dividers",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-rule"
+          }
+        }
+      },
+      "header": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.0941,
+            0.1373
+          ],
+          "alpha": 0.62,
+          "hex": "#031823"
+        },
+        "$description": "Header bar",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-header"
+          }
+        }
+      },
+      "tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8314,
+            0.6863,
+            0.4157
+          ],
+          "alpha": 0.18,
+          "hex": "#d4af6a"
+        },
+        "$description": "Sand brass, Ignite: fill",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-tint"
+          }
+        }
+      },
+      "tint-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8314,
+            0.6863,
+            0.4157
+          ],
+          "alpha": 0.38,
+          "hex": "#d4af6a"
+        },
+        "$description": "Sand brass, Ignite: border",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-tint-edge"
+          }
+        }
+      },
+      "tint-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7804,
+            0.8196,
+            0.8431
+          ],
+          "hex": "#c7d1d7"
+        },
+        "$description": "Sand brass, Ignite: text",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-tint-ink"
+          }
+        }
+      },
+      "verdigris-tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.7216,
+            0.6627
+          ],
+          "alpha": 0.16,
+          "hex": "#4fb8a9"
+        },
+        "$description": "Verdigris, business profile: fill",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-violet-tint"
+          }
+        }
+      },
+      "verdigris-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6235,
+            0.8784,
+            0.8235
+          ],
+          "alpha": 0.4,
+          "hex": "#9fe0d2"
+        },
+        "$description": "Verdigris, business profile: border",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-violet-edge"
+          }
+        }
+      },
+      "verdigris-ink": {
+        "$value": "{color.verdigris-light}",
+        "$description": "Verdigris, business profile: text",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-violet-ink"
+          }
+        }
+      },
+      "map-water": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0078,
+            0.0627,
+            0.0941
+          ],
+          "hex": "#021018"
+        },
+        "$description": "Map water",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-map-water"
+          }
+        }
+      },
+      "map-land": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0275,
+            0.1725,
+            0.2353
+          ],
+          "hex": "#072c3c"
+        },
+        "$description": "Map land",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-map-land"
+          }
+        }
+      },
+      "map-line": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.11,
+          "hex": "#ffffff"
+        },
+        "$description": "Map lines",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-map-line"
+          }
+        }
+      }
+    },
+    "light": {
+      "$description": "Shown only when the visitor switches",
+      "field": {
+        "$value": "{color.light-field}",
+        "$description": "Page ground",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-field"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0471,
+            0.1647,
+            0.2196
+          ],
+          "hex": "#0c2a38"
+        },
+        "$description": "Headings, text",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-ink"
+          }
+        }
+      },
+      "ink-mid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2863,
+            0.3569,
+            0.3961
+          ],
+          "hex": "#495b65"
+        },
+        "$description": "Paragraphs",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-ink-mid"
+          }
+        }
+      },
+      "ink-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.4235,
+            0.4588
+          ],
+          "hex": "#5c6c75"
+        },
+        "$description": "Quiet notes. On glass only",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-ink-soft"
+          }
+        }
+      },
+      "glass": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9961,
+            0.9804
+          ],
+          "alpha": 0.55,
+          "hex": "#fffefa"
+        },
+        "$description": "Cards",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-glass"
+          }
+        }
+      },
+      "glass-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9961,
+            0.9804
+          ],
+          "alpha": 0.72,
+          "hex": "#fffefa"
+        },
+        "$description": "Second buttons, pills",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-glass-strong"
+          }
+        }
+      },
+      "edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.8,
+          "hex": "#ffffff"
+        },
+        "$description": "Card border",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-edge"
+          }
+        }
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0471,
+            0.1647,
+            0.2196
+          ],
+          "alpha": 0.12,
+          "hex": "#0c2a38"
+        },
+        "$description": "Dividers",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-rule"
+          }
+        }
+      },
+      "header": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9961,
+            0.9804
+          ],
+          "alpha": 0.62,
+          "hex": "#fffefa"
+        },
+        "$description": "Header bar",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-header"
+          }
+        }
+      },
+      "tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.4235,
+            0.4588
+          ],
+          "alpha": 0.1,
+          "hex": "#5c6c75"
+        },
+        "$description": "Slate, second accent: fill",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-tint"
+          }
+        }
+      },
+      "tint-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.4235,
+            0.4588
+          ],
+          "alpha": 0.26,
+          "hex": "#5c6c75"
+        },
+        "$description": "Slate, second accent: border",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-tint-edge"
+          }
+        }
+      },
+      "tint-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2431,
+            0.3098,
+            0.3451
+          ],
+          "hex": "#3e4f58"
+        },
+        "$description": "Slate, second accent: text",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-tint-ink"
+          }
+        }
+      },
+      "verdigris-tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.7216,
+            0.6627
+          ],
+          "alpha": 0.16,
+          "hex": "#4fb8a9"
+        },
+        "$description": "Verdigris, business profile: fill",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-violet-tint"
+          }
+        }
+      },
+      "verdigris-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.4353,
+            0.4078
+          ],
+          "alpha": 0.4,
+          "hex": "#1f6f68"
+        },
+        "$description": "Verdigris, business profile: border",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-violet-edge"
+          }
+        }
+      },
+      "verdigris-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0902,
+            0.3451,
+            0.3216
+          ],
+          "hex": "#175852"
+        },
+        "$description": "Verdigris, business profile: text",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-violet-ink"
+          }
+        }
+      },
+      "map-water": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8353,
+            0.9098,
+            0.8902
+          ],
+          "hex": "#d5e8e3"
+        },
+        "$description": "Map water",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-map-water"
+          }
+        }
+      },
+      "map-land": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9961,
+            0.9804
+          ],
+          "alpha": 0.92,
+          "hex": "#fffefa"
+        },
+        "$description": "Map land",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-map-land"
+          }
+        }
+      },
+      "map-line": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0471,
+            0.1647,
+            0.2196
+          ],
+          "alpha": 0.13,
+          "hex": "#0c2a38"
+        },
+        "$description": "Map lines",
+        "$extensions": {
+          "com.impactbusinessconnect": {
+            "paper": "--color-light-map-line"
+          }
+        }
+      }
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "button": {
+      "$value": [
+        {
+          "color": "{color.button-start}",
+          "position": 0
+        },
+        {
+          "color": "{color.button-end}",
+          "position": 1
+        }
+      ],
+      "$description": "Main button, both looks. Navy text",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "angle": "135deg"
+        }
+      }
+    },
+    "icon-bars": {
+      "$value": [
+        {
+          "color": "{color.verdigris-light}",
+          "position": 0
+        },
+        {
+          "color": "{color.verdigris}",
+          "position": 1
+        }
+      ],
+      "$description": "Icon bars. Already in the icon files",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "angle": "180deg"
+        }
+      }
+    },
+    "logo-name-on-dark": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6235,
+              0.8784,
+              0.8235
+            ],
+            "hex": "#9fe0d2"
+          },
+          "position": 0.4
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5176,
+              0.8039,
+              0.7647
+            ],
+            "hex": "#84cdc3"
+          },
+          "position": 0.75
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "position": 1
+        }
+      ],
+      "$description": "Logo name on dark. Already in the logo files",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "angle": "135deg"
+        }
+      }
+    },
+    "logo-name-on-light": {
+      "$value": [
+        {
+          "color": "{color.light.tint-ink}",
+          "position": 0
+        },
+        {
+          "color": "{color.light.verdigris-ink}",
+          "position": 1
+        }
+      ],
+      "$description": "Logo name on light. Already in the logo files",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "angle": "135deg"
+        }
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "heading": {
+      "$value": [
+        "Sora",
+        "sans-serif"
+      ],
+      "$description": "Headings, member names, plan titles, step numerals"
+    },
+    "body": {
+      "$value": [
+        "DM Sans",
+        "sans-serif"
+      ],
+      "$description": "Text"
+    },
+    "quote": {
+      "$value": [
+        "Newsreader",
+        "serif"
+      ],
+      "$description": "Italic only. One accent line per heading, and quotes"
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    },
+    "extrabold": {
+      "$value": 800
+    },
+    "medium": {
+      "$value": 500,
+      "$description": "Headings and second buttons"
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "label": {
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
+    },
+    "ui": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      }
+    },
+    "body": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      }
+    },
+    "lede": {
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      }
+    },
+    "h3": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "h2": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "h1": {
+      "$value": {
+        "value": 58,
+        "unit": "px"
+      }
+    }
+  },
+  "letter-spacing": {
+    "$type": "number",
+    "$description": "Letter spacing in em (multiply by the font size). The standard has no em unit, so these are plain numbers.",
+    "display": {
+      "$value": -0.035
+    },
+    "heading": {
+      "$value": -0.025
+    },
+    "normal": {
+      "$value": 0
+    },
+    "wordmark": {
+      "$value": 0.06,
+      "$description": "Set in Paper. The logo itself is artwork"
+    },
+    "label": {
+      "$value": 0.2
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "none": {
+      "$value": 1
+    },
+    "control": {
+      "$value": 1.2,
+      "$description": "One-line buttons"
+    },
+    "tight": {
+      "$value": 1.05
+    },
+    "heading": {
+      "$value": 1.15
+    },
+    "body": {
+      "$value": 1.65
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "h1": {
+      "$value": {
+        "fontFamily": "{font-family.heading}",
+        "fontSize": "{font-size.h1}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": -2.03,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.tight}"
+      },
+      "$description": "Page heading",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": -0.035
+        }
+      }
+    },
+    "h2": {
+      "$value": {
+        "fontFamily": "{font-family.heading}",
+        "fontSize": "{font-size.h2}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": -0.9,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.heading}"
+      },
+      "$description": "Section heading",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": -0.025
+        }
+      }
+    },
+    "h3": {
+      "$value": {
+        "fontFamily": "{font-family.heading}",
+        "fontSize": "{font-size.h3}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": -0.55,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.heading}"
+      },
+      "$description": "Card heading",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": -0.025
+        }
+      }
+    },
+    "lede": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.lede}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Opening paragraph",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.body}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Text",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "ui": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.ui}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Interface text",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.label}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": 2.2,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.none}"
+      },
+      "$description": "Labels",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": 0.2,
+          "textTransform": "uppercase"
+        }
+      }
+    },
+    "button": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.ui}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.control}"
+      },
+      "$description": "Main button",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "button-second": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.ui}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.control}"
+      },
+      "$description": "Second button, menu",
+      "$extensions": {
+        "com.impactbusinessconnect": {
+          "letterSpacingEm": 0
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "11": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "chip": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "card": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 980,
+        "unit": "px"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "phone": {
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      }
+    },
+    "tablet": {
+      "$value": {
+        "value": 860,
+        "unit": "px"
+      }
+    },
+    "desktop": {
+      "$value": {
+        "value": 1080,
+        "unit": "px"
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "page": {
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      },
+      "$description": "Page width, maximum"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "muted": {
+      "$value": 0.78
+    }
+  }
+}

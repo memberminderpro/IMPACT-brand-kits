@@ -1,0 +1,1339 @@
+{
+  "$description": "Impact Speakers Network design tokens. Format: Design Tokens 2025.10. Values from the ISN brand kit in Paper. Logos and usage rules are in brand.yaml.",
+  "color": {
+    "$type": "color",
+    "navy": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.102,
+          0.2118
+        ],
+        "hex": "#121a36"
+      },
+      "$description": "Main dark ground",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-base"
+        }
+      }
+    },
+    "primary-blue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3098,
+          0.6392,
+          0.8784
+        ],
+        "hex": "#4fa3e0"
+      },
+      "$description": "Accents, Basic profiles",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-primary"
+        }
+      }
+    },
+    "ice": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6471,
+          0.8314,
+          0.9608
+        ],
+        "hex": "#a5d4f5"
+      },
+      "$description": "Accent text on navy",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-tertiary"
+        }
+      }
+    },
+    "violet": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.5451,
+          0.9804
+        ],
+        "hex": "#a78bfa"
+      },
+      "$description": "Enhanced profiles",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-secondary"
+        }
+      }
+    },
+    "accent-violet": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4863,
+          0.4157,
+          0.9608
+        ],
+        "hex": "#7c6af5"
+      },
+      "$description": "End of gradients",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-accent"
+        }
+      }
+    },
+    "light-ground": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.9725,
+          0.9882
+        ],
+        "hex": "#f2f8fc"
+      },
+      "$description": "Light ground",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-light-field",
+          "source": "oklch(97.5% 0.009 242.9)"
+        }
+      }
+    },
+    "button-start": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.3412,
+          0.5412
+        ],
+        "hex": "#00578a"
+      },
+      "$description": "Main button, start",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-btn-start",
+          "source": "oklch(44% 0.110 242.9)"
+        }
+      }
+    },
+    "button-end": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.1608,
+          0.698
+        ],
+        "hex": "#4a29b2"
+      },
+      "$description": "Main button, end",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-btn-end",
+          "source": "oklch(42% 0.200 284.7)"
+        }
+      }
+    },
+    "live": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.9059,
+          0.6588
+        ],
+        "hex": "#6ee7a8"
+      },
+      "$description": "Live status",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "paper": "--color-live"
+        }
+      }
+    },
+    "dark": {
+      "$description": "The default look",
+      "field": {
+        "$value": "{color.navy}",
+        "$description": "Page ground",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-field"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.9569,
+            1.0
+          ],
+          "hex": "#f0f4ff"
+        },
+        "$description": "Headings, text",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-ink"
+          }
+        }
+      },
+      "ink-mid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.9569,
+            1.0
+          ],
+          "alpha": 0.78,
+          "hex": "#f0f4ff"
+        },
+        "$description": "Paragraphs",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-ink-mid"
+          }
+        }
+      },
+      "ink-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6471,
+            0.8314,
+            0.9608
+          ],
+          "alpha": 0.75,
+          "hex": "#a5d4f5"
+        },
+        "$description": "Quiet notes",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-ink-soft"
+          }
+        }
+      },
+      "glass": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.07,
+          "hex": "#ffffff"
+        },
+        "$description": "Cards",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-glass"
+          }
+        }
+      },
+      "glass-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.1,
+          "hex": "#ffffff"
+        },
+        "$description": "Second buttons, pills",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-glass-strong"
+          }
+        }
+      },
+      "edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.22,
+          "hex": "#ffffff"
+        },
+        "$description": "Card border",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-edge"
+          }
+        }
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.14,
+          "hex": "#ffffff"
+        },
+        "$description": "Dividers",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-rule"
+          }
+        }
+      },
+      "header": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392,
+            0.0706,
+            0.1569
+          ],
+          "alpha": 0.55,
+          "hex": "#0a1228"
+        },
+        "$description": "Header bar",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-header"
+          }
+        }
+      },
+      "tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.6392,
+            0.8784
+          ],
+          "alpha": 0.18,
+          "hex": "#4fa3e0"
+        },
+        "$description": "Blue, Basic: fill",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-tint",
+            "source": "oklch(68.9% 0.121 242.9 / 18%)"
+          }
+        }
+      },
+      "tint-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.6392,
+            0.8784
+          ],
+          "alpha": 0.35,
+          "hex": "#4fa3e0"
+        },
+        "$description": "Blue, Basic: border",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-tint-edge",
+            "source": "oklch(68.9% 0.121 242.9 / 35%)"
+          }
+        }
+      },
+      "tint-ink": {
+        "$value": "{color.ice}",
+        "$description": "Blue, Basic: text",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-tint-ink"
+          }
+        }
+      },
+      "violet-tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549,
+            0.5451,
+            0.9804
+          ],
+          "alpha": 0.18,
+          "hex": "#a78bfa"
+        },
+        "$description": "Violet, Enhanced: fill",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-violet-tint",
+            "source": "oklch(70.9% 0.159 293.5 / 18%)"
+          }
+        }
+      },
+      "violet-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549,
+            0.5451,
+            0.9804
+          ],
+          "alpha": 0.38,
+          "hex": "#a78bfa"
+        },
+        "$description": "Violet, Enhanced: border",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-violet-edge",
+            "source": "oklch(70.9% 0.159 293.5 / 38%)"
+          }
+        }
+      },
+      "violet-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7961,
+            0.7373,
+            0.9882
+          ],
+          "hex": "#cbbcfc"
+        },
+        "$description": "Violet, Enhanced: text",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-violet-ink"
+          }
+        }
+      },
+      "map-water": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0784,
+            0.1725
+          ],
+          "hex": "#0d142c"
+        },
+        "$description": "Map water",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-map-water",
+            "source": "oklch(20% 0.050 269.6)"
+          }
+        }
+      },
+      "map-land": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.1647,
+            0.2784
+          ],
+          "hex": "#1e2a47"
+        },
+        "$description": "Map land",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-map-land",
+            "source": "oklch(29% 0.055 266)"
+          }
+        }
+      },
+      "map-line": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.11,
+          "hex": "#ffffff"
+        },
+        "$description": "Map lines",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-map-line"
+          }
+        }
+      }
+    },
+    "light": {
+      "$description": "Shown only when the visitor switches",
+      "field": {
+        "$value": "{color.light-ground}",
+        "$description": "Page ground",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-field"
+          }
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.098,
+            0.1176,
+            0.1882
+          ],
+          "hex": "#191e30"
+        },
+        "$description": "Headings, text",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-ink",
+            "source": "oklch(24% 0.035 269.6)"
+          }
+        }
+      },
+      "ink-mid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.298,
+            0.3216,
+            0.3843
+          ],
+          "hex": "#4c5262"
+        },
+        "$description": "Paragraphs",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-ink-mid",
+            "source": "oklch(44% 0.028 269.6)"
+          }
+        }
+      },
+      "ink-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3922,
+            0.4118,
+            0.4627
+          ],
+          "hex": "#646976"
+        },
+        "$description": "Quiet notes. On glass only",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-ink-soft",
+            "source": "oklch(52% 0.022 269.6)"
+          }
+        }
+      },
+      "glass": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.55,
+          "hex": "#ffffff"
+        },
+        "$description": "Cards",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-glass"
+          }
+        }
+      },
+      "glass-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.72,
+          "hex": "#ffffff"
+        },
+        "$description": "Second buttons, pills",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-glass-strong"
+          }
+        }
+      },
+      "edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.78,
+          "hex": "#ffffff"
+        },
+        "$description": "Card border",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-edge"
+          }
+        }
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.102,
+            0.2118
+          ],
+          "alpha": 0.12,
+          "hex": "#121a36"
+        },
+        "$description": "Dividers",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-rule",
+            "source": "oklch(22.7% 0.056 269.6 / 12%)"
+          }
+        }
+      },
+      "header": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.62,
+          "hex": "#ffffff"
+        },
+        "$description": "Header bar",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-header"
+          }
+        }
+      },
+      "tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.6392,
+            0.8784
+          ],
+          "alpha": 0.12,
+          "hex": "#4fa3e0"
+        },
+        "$description": "Blue, Basic: fill",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-tint",
+            "source": "oklch(68.9% 0.121 242.9 / 12%)"
+          }
+        }
+      },
+      "tint-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.6392,
+            0.8784
+          ],
+          "alpha": 0.28,
+          "hex": "#4fa3e0"
+        },
+        "$description": "Blue, Basic: border",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-tint-edge",
+            "source": "oklch(68.9% 0.121 242.9 / 28%)"
+          }
+        }
+      },
+      "tint-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.2745,
+            0.4314
+          ],
+          "hex": "#03466e"
+        },
+        "$description": "Blue, Basic: text",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-tint-ink",
+            "source": "oklch(38% 0.090 242.9)"
+          }
+        }
+      },
+      "violet-tint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549,
+            0.5451,
+            0.9804
+          ],
+          "alpha": 0.14,
+          "hex": "#a78bfa"
+        },
+        "$description": "Violet, Enhanced: fill",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-violet-tint",
+            "source": "oklch(70.9% 0.159 293.5 / 14%)"
+          }
+        }
+      },
+      "violet-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549,
+            0.5451,
+            0.9804
+          ],
+          "alpha": 0.34,
+          "hex": "#a78bfa"
+        },
+        "$description": "Violet, Enhanced: border",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-violet-edge",
+            "source": "oklch(70.9% 0.159 293.5 / 34%)"
+          }
+        }
+      },
+      "violet-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3294,
+            0.2078,
+            0.5843
+          ],
+          "hex": "#543595"
+        },
+        "$description": "Violet, Enhanced: text",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-violet-ink",
+            "source": "oklch(42% 0.150 293.5)"
+          }
+        }
+      },
+      "map-water": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8824,
+            0.9373,
+            0.9843
+          ],
+          "hex": "#e1effb"
+        },
+        "$description": "Map water",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-map-water",
+            "source": "oklch(94.5% 0.022 242.9)"
+          }
+        }
+      },
+      "map-land": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.92,
+          "hex": "#ffffff"
+        },
+        "$description": "Map land",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-map-land"
+          }
+        }
+      },
+      "map-line": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.102,
+            0.2118
+          ],
+          "alpha": 0.13,
+          "hex": "#121a36"
+        },
+        "$description": "Map lines",
+        "$extensions": {
+          "com.impactspeakersnetwork": {
+            "paper": "--color-light-map-line",
+            "source": "oklch(22.7% 0.056 269.6 / 13%)"
+          }
+        }
+      }
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "button": {
+      "$value": [
+        {
+          "color": "{color.button-start}",
+          "position": 0
+        },
+        {
+          "color": "{color.button-end}",
+          "position": 1
+        }
+      ],
+      "$description": "Main button. White text",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "angle": "135deg"
+        }
+      }
+    },
+    "button-light": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0353,
+              0.0588,
+              0.1529
+            ],
+            "hex": "#090f27"
+          },
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2706,
+              0.1294,
+              0.6745
+            ],
+            "hex": "#4521ac"
+          },
+          "position": 1
+        }
+      ],
+      "$description": "Main button in the light look. White text",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "angle": "135deg"
+        }
+      }
+    },
+    "icon-bars": {
+      "$value": [
+        {
+          "color": "{color.ice}",
+          "position": 0
+        },
+        {
+          "color": "{color.violet}",
+          "position": 1
+        }
+      ],
+      "$description": "Icon bars. Already in the icon files",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "angle": "180deg"
+        }
+      }
+    },
+    "logo-name-on-dark": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6471,
+              0.7843,
+              0.9412
+            ],
+            "hex": "#a5c8f0"
+          },
+          "position": 0.4
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7686,
+              0.6588,
+              0.9608
+            ],
+            "hex": "#c4a8f5"
+          },
+          "position": 0.75
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "position": 1
+        }
+      ],
+      "$description": "Logo name on dark. Already in the logo files",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "angle": "135deg"
+        }
+      }
+    },
+    "logo-name-on-light": {
+      "$value": [
+        {
+          "color": "{color.light.tint-ink}",
+          "position": 0
+        },
+        {
+          "color": "{color.light.violet-ink}",
+          "position": 1
+        }
+      ],
+      "$description": "Logo name on light. Already in the logo files",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "angle": "135deg"
+        }
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "heading": {
+      "$value": [
+        "Manrope",
+        "sans-serif"
+      ],
+      "$description": "Headings"
+    },
+    "body": {
+      "$value": [
+        "Manrope",
+        "sans-serif"
+      ],
+      "$description": "Text"
+    },
+    "display": {
+      "$value": [
+        "Bebas Neue",
+        "sans-serif"
+      ],
+      "$description": "Speaker names, plan titles, step numerals. Never running text"
+    },
+    "quote": {
+      "$value": [
+        "Cormorant Garamond",
+        "serif"
+      ],
+      "$description": "Italic only, quotes only"
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    },
+    "extrabold": {
+      "$value": 800
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "label": {
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
+    },
+    "ui": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      }
+    },
+    "body": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      }
+    },
+    "lede": {
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      }
+    },
+    "h3": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "h2": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "h1": {
+      "$value": {
+        "value": 58,
+        "unit": "px"
+      }
+    }
+  },
+  "letter-spacing": {
+    "$type": "number",
+    "$description": "Letter spacing in em (multiply by the font size). The standard has no em unit, so these are plain numbers.",
+    "display": {
+      "$value": -0.035
+    },
+    "heading": {
+      "$value": -0.025
+    },
+    "normal": {
+      "$value": 0
+    },
+    "wordmark": {
+      "$value": 0.06,
+      "$description": "Set in Paper. The logo itself is artwork"
+    },
+    "label": {
+      "$value": 0.2
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "none": {
+      "$value": 1
+    },
+    "control": {
+      "$value": 1.2,
+      "$description": "One-line buttons"
+    },
+    "tight": {
+      "$value": 1.05
+    },
+    "heading": {
+      "$value": 1.15
+    },
+    "body": {
+      "$value": 1.65
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "h1": {
+      "$value": {
+        "fontFamily": "{font-family.heading}",
+        "fontSize": "{font-size.h1}",
+        "fontWeight": "{font-weight.extrabold}",
+        "letterSpacing": {
+          "value": -2.03,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.tight}"
+      },
+      "$description": "Page heading",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": -0.035
+        }
+      }
+    },
+    "h2": {
+      "$value": {
+        "fontFamily": "{font-family.heading}",
+        "fontSize": "{font-size.h2}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": -0.9,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.heading}"
+      },
+      "$description": "Section heading",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": -0.025
+        }
+      }
+    },
+    "h3": {
+      "$value": {
+        "fontFamily": "{font-family.heading}",
+        "fontSize": "{font-size.h3}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": -0.55,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.heading}"
+      },
+      "$description": "Card heading",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": -0.025
+        }
+      }
+    },
+    "lede": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.lede}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Opening paragraph",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.body}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Text",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "ui": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.ui}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Interface text",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.label}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": 2.2,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.none}"
+      },
+      "$description": "Labels",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": 0.2,
+          "textTransform": "uppercase"
+        }
+      }
+    },
+    "button": {
+      "$value": {
+        "fontFamily": "{font-family.body}",
+        "fontSize": "{font-size.body}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.control}"
+      },
+      "$description": "Buttons",
+      "$extensions": {
+        "com.impactspeakersnetwork": {
+          "letterSpacingEm": 0
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "11": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "chip": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "card": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 980,
+        "unit": "px"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "phone": {
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      }
+    },
+    "tablet": {
+      "$value": {
+        "value": 860,
+        "unit": "px"
+      }
+    },
+    "desktop": {
+      "$value": {
+        "value": 1080,
+        "unit": "px"
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "page": {
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      },
+      "$description": "Page width, maximum"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "muted": {
+      "$value": 0.78
+    }
+  }
+}

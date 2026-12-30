@@ -1,0 +1,1383 @@
+{
+  "$description": "Impact Membership Solutions design tokens. Format: Design Tokens 2025.10. Values from the IMS brand kit in Paper. Logos and usage rules are in brand.yaml.",
+  "color": {
+    "$type": "color",
+    "navy": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0275,
+          0.0902,
+          0.1451
+        ],
+        "hex": "#071725"
+      },
+      "$description": "Main dark ground"
+    },
+    "navy-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.1333,
+          0.2039
+        ],
+        "hex": "#0c2234"
+      },
+      "$description": "Second navy, cards on navy"
+    },
+    "ink-navy": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0667,
+          0.1608,
+          0.2275
+        ],
+        "hex": "#11293a"
+      },
+      "$description": "Text on paper and white"
+    },
+    "paper": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9451,
+          0.9098
+        ],
+        "hex": "#f5f1e8"
+      },
+      "$description": "Light ground"
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.9961,
+          0.9804
+        ],
+        "hex": "#fffefa"
+      },
+      "$description": "Form card; text on navy. Warm white, not #FFFFFF"
+    },
+    "gold": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7686,
+          0.6039,
+          0.2902
+        ],
+        "hex": "#c49a4a"
+      },
+      "$description": "Fills, rules, logo mark. Text on gold is navy, never white"
+    },
+    "gold-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9176,
+          0.8275,
+          0.6078
+        ],
+        "hex": "#ead39b"
+      },
+      "$description": "Gold text on navy"
+    },
+    "gold-deep": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4902,
+          0.3647,
+          0.1608
+        ],
+        "hex": "#7d5d29"
+      },
+      "$description": "Gold text on paper"
+    },
+    "gold-serif": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6627,
+          0.498,
+          0.2078
+        ],
+        "hex": "#a97f35"
+      },
+      "$description": "Italic accents and symbols on paper, 24px and larger only (contrast 3.23:1)"
+    },
+    "gold-kicker": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4902,
+          0.3647,
+          0.1608
+        ],
+        "hex": "#7d5d29"
+      },
+      "$description": "Kicker above the form title"
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5725,
+          0.6353,
+          0.6824
+        ],
+        "hex": "#92a2ae"
+      },
+      "$description": "Quiet text on navy"
+    },
+    "label": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3647,
+          0.4235,
+          0.4627
+        ],
+        "hex": "#5d6c76"
+      },
+      "$description": "Form field labels"
+    },
+    "field-border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6196,
+          0.5529,
+          0.4392
+        ],
+        "hex": "#9e8d70"
+      },
+      "$description": "Form borders, on the white form card only"
+    },
+    "textarea-border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6196,
+          0.5529,
+          0.4392
+        ],
+        "hex": "#9e8d70"
+      },
+      "$description": "Form borders, on the white form card only"
+    },
+    "invalid": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.2784,
+          0.2353
+        ],
+        "hex": "#a7473c"
+      },
+      "$description": "Errors"
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1725,
+          0.4471,
+          0.3412
+        ],
+        "hex": "#2c7257"
+      },
+      "$description": "Success"
+    },
+    "grid-index": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.3765,
+          0.2745
+        ],
+        "hex": "#6e6046"
+      },
+      "$description": "Numbers in the systems grid, on paper"
+    },
+    "portrait-top": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1333,
+          0.2353,
+          0.302
+        ],
+        "hex": "#223c4d"
+      },
+      "$description": "Portrait gradient start"
+    },
+    "portrait-bottom": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431,
+          0.1098,
+          0.1608
+        ],
+        "hex": "#0b1c29"
+      },
+      "$description": "Portrait gradient end"
+    },
+    "hairline-navy": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 0.15,
+        "hex": "#ffffff"
+      },
+      "$description": "Divider lines on navy"
+    },
+    "hairline-paper": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8118,
+          0.7843,
+          0.7333
+        ],
+        "hex": "#cfc8bb"
+      },
+      "$description": "Divider lines on paper"
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7686,
+          0.6039,
+          0.2902
+        ],
+        "alpha": 0.28,
+        "hex": "#c49a4a"
+      },
+      "$description": "Gold divider lines"
+    },
+    "blueprint-line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0.5608,
+          0.6824
+        ],
+        "alpha": 0.09,
+        "hex": "#528fae"
+      },
+      "$description": "Blueprint grid lines, behind navy sections only"
+    },
+    "glow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.2588,
+          0.3451
+        ],
+        "alpha": 0.8,
+        "hex": "#1f4258"
+      },
+      "$description": "Soft light behind the hero"
+    },
+    "icon-tile": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.2118,
+          0.2784
+        ],
+        "hex": "#1e3647"
+      },
+      "$description": "Icon background only"
+    },
+    "icon-shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.1373,
+          0.1961
+        ],
+        "hex": "#122332"
+      },
+      "$description": "Icon shadow only"
+    },
+    "ink-on-navy": {
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7804,
+            0.8196,
+            0.8431
+          ],
+          "hex": "#c7d1d7"
+        }
+      },
+      "body": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6824,
+            0.7412,
+            0.7765
+          ],
+          "hex": "#aebdc6"
+        }
+      },
+      "step": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5843,
+            0.6549,
+            0.698
+          ],
+          "hex": "#95a7b2"
+        }
+      },
+      "identity": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.7569,
+            0.7882
+          ],
+          "hex": "#b4c1c9"
+        }
+      },
+      "faint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5137,
+            0.5843,
+            0.6314
+          ],
+          "hex": "#8395a1"
+        }
+      }
+    },
+    "ink-on-paper": {
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3647,
+            0.4235,
+            0.4627
+          ],
+          "hex": "#5d6c76"
+        }
+      },
+      "body": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3725,
+            0.4314,
+            0.4706
+          ],
+          "hex": "#5f6e78"
+        }
+      },
+      "faint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3725,
+            0.4314,
+            0.4706
+          ],
+          "hex": "#5f6e78"
+        }
+      }
+    }
+  },
+  "role": {
+    "$type": "color",
+    "$description": "What each color does. Use these names first; they point at the values in color.",
+    "accent": {
+      "$value": "{color.gold}"
+    },
+    "on-accent": {
+      "$value": "{color.navy}",
+      "$description": "Text and arrows on gold"
+    },
+    "navy-ground": {
+      "surface": {
+        "$value": "{color.navy}"
+      },
+      "surface-card": {
+        "$value": "{color.navy-2}"
+      },
+      "ink": {
+        "$value": "{color.white}"
+      },
+      "accent-text": {
+        "$value": "{color.gold-light}"
+      },
+      "hairline": {
+        "$value": "{color.hairline-navy}"
+      }
+    },
+    "paper-ground": {
+      "surface": {
+        "$value": "{color.paper}"
+      },
+      "surface-card": {
+        "$value": "{color.white}"
+      },
+      "ink": {
+        "$value": "{color.ink-navy}"
+      },
+      "accent-text": {
+        "$value": "{color.gold-deep}"
+      },
+      "accent-serif": {
+        "$value": "{color.gold-serif}"
+      },
+      "hairline": {
+        "$value": "{color.hairline-paper}"
+      }
+    },
+    "hairline-accent": {
+      "$value": "{color.line}"
+    },
+    "form-ink": {
+      "$value": "{color.ink-navy}"
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "logo-name-on-dark": {
+      "$value": [
+        {
+          "color": "{color.white}",
+          "position": 0
+        },
+        {
+          "color": "{color.gold-light}",
+          "position": 0.4
+        },
+        {
+          "color": "{color.gold}",
+          "position": 0.75
+        },
+        {
+          "color": "{color.white}",
+          "position": 1
+        }
+      ],
+      "$description": "Logo lettering on dark. Already in the logo files; do not rebuild the logo from it"
+    },
+    "logo-name-on-light": {
+      "$value": [
+        {
+          "color": "{color.ink-navy}",
+          "position": 0
+        },
+        {
+          "color": "{color.gold-deep}",
+          "position": 1
+        }
+      ],
+      "$description": "Logo lettering on light. Already in the logo files"
+    },
+    "icon-bars": {
+      "$value": [
+        {
+          "color": "{color.gold-light}",
+          "position": 0
+        },
+        {
+          "color": "{color.gold}",
+          "position": 1
+        }
+      ],
+      "$description": "Icon bars",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "direction": "top to bottom"
+        }
+      }
+    },
+    "portrait": {
+      "$value": [
+        {
+          "color": "{color.portrait-top}",
+          "position": 0
+        },
+        {
+          "color": "{color.portrait-bottom}",
+          "position": 1
+        }
+      ],
+      "$description": "Monogram portrait panel",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "angle": "155deg"
+        }
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "display": {
+      "$value": [
+        "Manrope",
+        "sans-serif"
+      ]
+    },
+    "sans": {
+      "$value": [
+        "DM Sans",
+        "sans-serif"
+      ]
+    },
+    "serif": {
+      "$value": [
+        "Georgia",
+        "serif"
+      ],
+      "$description": "Italic accents and the five system symbols"
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "$description": "Desktop maximum. Where the size scales with the screen, the CSS is under $extensions.",
+    "drawing-label": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "caption": {
+      "$value": {
+        "value": 9,
+        "unit": "px"
+      }
+    },
+    "kicker": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "eyebrow": {
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
+    },
+    "body-sm": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "body": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      }
+    },
+    "input": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "intro": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "grid-title": {
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      }
+    },
+    "lede": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "under560": "16px"
+        }
+      }
+    },
+    "definition-callout": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "card-title": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "definition": {
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "fluid": "clamp(20px, 2vw, 30px)"
+        }
+      }
+    },
+    "form-title": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "under560": "29px"
+        }
+      }
+    },
+    "glyph": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "principle": {
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "fluid": "clamp(28px, 3.5vw, 52px)"
+        }
+      }
+    },
+    "display-section": {
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "fluid": "clamp(43px, 4.5vw, 72px)"
+        }
+      }
+    },
+    "monogram": {
+      "$value": {
+        "value": 78,
+        "unit": "px"
+      }
+    },
+    "display-hero": {
+      "$value": {
+        "value": 94,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "fluid": "clamp(54px, 6vw, 94px)",
+          "under560": "48px"
+        }
+      }
+    }
+  },
+  "letter-spacing": {
+    "$type": "number",
+    "$description": "Letter spacing in em (multiply by the font size). The standard has no em unit, so these are plain numbers.",
+    "display": {
+      "$value": -0.055
+    },
+    "definition": {
+      "$value": -0.02
+    },
+    "normal": {
+      "$value": 0
+    },
+    "proof": {
+      "$value": 0.01
+    },
+    "footer": {
+      "$value": 0.1
+    },
+    "button": {
+      "$value": 0.11
+    },
+    "header-link": {
+      "$value": 0.12
+    },
+    "label": {
+      "$value": 0.13
+    },
+    "identity": {
+      "$value": 0.14
+    },
+    "drawing": {
+      "$value": 0.15
+    },
+    "kicker": {
+      "$value": 0.17
+    },
+    "caption": {
+      "$value": 0.18
+    },
+    "eyebrow": {
+      "$value": 0.22
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "display": {
+      "$value": 0.97
+    },
+    "none": {
+      "$value": 1
+    },
+    "form-title": {
+      "$value": 1.1
+    },
+    "card-title": {
+      "$value": 1.15
+    },
+    "principle": {
+      "$value": 1.2
+    },
+    "callout": {
+      "$value": 1.3
+    },
+    "control": {
+      "$value": 1.4
+    },
+    "definition": {
+      "$value": 1.45
+    },
+    "status": {
+      "$value": 1.5
+    },
+    "step": {
+      "$value": 1.6
+    },
+    "lede": {
+      "$value": 1.65
+    },
+    "body": {
+      "$value": 1.7
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "$description": "Letter spacing here is worked out in px at the desktop size. When the size scales, use letterSpacingEm.",
+    "hero": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.display-hero}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": -5.17,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.display}"
+      },
+      "$description": "Hero headline",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": -0.055
+        }
+      }
+    },
+    "section-heading": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.display-section}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": -3.96,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.display}"
+      },
+      "$description": "Section heading",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": -0.055
+        }
+      }
+    },
+    "principle": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.principle}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.principle}"
+      },
+      "$description": "Principle quote",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "form-title": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.form-title}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": -1.87,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.form-title}"
+      },
+      "$description": "Form title",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": -0.055
+        }
+      }
+    },
+    "definition": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.definition}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": -0.6,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.definition}"
+      },
+      "$description": "Definition panel",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": -0.02
+        }
+      }
+    },
+    "card-title": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.card-title}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.card-title}"
+      },
+      "$description": "Architect card name",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "callout": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.definition-callout}",
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.callout}"
+      },
+      "$description": "Definition callout",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "lede": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.lede}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.lede}"
+      },
+      "$description": "Opening paragraph, 660px wide at most",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "intro": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.intro}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Section intro",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.body}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Card text",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "body-small": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.body-sm}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.body}"
+      },
+      "$description": "Systems grid, definition panel",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "step": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.body}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.step}"
+      },
+      "$description": "Process steps",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "input": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.input}",
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.control}"
+      },
+      "$description": "Form fields",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0
+        }
+      }
+    },
+    "eyebrow": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.eyebrow}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": 2.42,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.none}"
+      },
+      "$description": "Line above each section",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0.22,
+          "textTransform": "uppercase"
+        }
+      }
+    },
+    "button": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.eyebrow}",
+        "fontWeight": "{font-weight.bold}",
+        "letterSpacing": {
+          "value": 1.21,
+          "unit": "px"
+        },
+        "lineHeight": "{line-height.none}"
+      },
+      "$description": "Buttons",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "letterSpacingEm": 0.11,
+          "textTransform": "uppercase"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "9": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 50,
+        "unit": "px"
+      }
+    },
+    "15": {
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
+    },
+    "17": {
+      "$value": {
+        "value": 70,
+        "unit": "px"
+      }
+    },
+    "22": {
+      "$value": {
+        "value": 90,
+        "unit": "px"
+      }
+    },
+    "25": {
+      "$value": {
+        "value": 100,
+        "unit": "px"
+      }
+    },
+    "27": {
+      "$value": {
+        "value": 110,
+        "unit": "px"
+      }
+    },
+    "30": {
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Section padding, top and bottom",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "under560": "80px"
+        }
+      }
+    },
+    "45": {
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "under900": "145px",
+          "under560": "120px"
+        }
+      }
+    },
+    "gutter": {
+      "$value": {
+        "value": 110,
+        "unit": "px"
+      },
+      "$description": "Side margin, desktop maximum",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "fluid": "clamp(24px, 7vw, 110px)",
+          "under560": "22px"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "blueprint-pitch": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Blueprint grid spacing"
+    },
+    "brand-mark": {
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      }
+    },
+    "header": {
+      "$value": {
+        "value": 88,
+        "unit": "px"
+      },
+      "$description": "Header height",
+      "$extensions": {
+        "com.impactmembershipsolutions": {
+          "under560": "76px"
+        }
+      }
+    },
+    "form": {
+      "$value": {
+        "value": 620,
+        "unit": "px"
+      },
+      "$description": "Form width, maximum"
+    },
+    "lede": {
+      "$value": {
+        "value": 660,
+        "unit": "px"
+      },
+      "$description": "Lede width, maximum"
+    },
+    "principle": {
+      "$value": {
+        "value": 920,
+        "unit": "px"
+      },
+      "$description": "Principle quote width, maximum"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "phone": {
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      }
+    },
+    "tablet": {
+      "$value": {
+        "value": 900,
+        "unit": "px"
+      }
+    },
+    "desktop": {
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Everything is square"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "definition-wash": {
+      "$value": 0.55
+    },
+    "blueprint": {
+      "$value": 0.7
+    },
+    "card-wash": {
+      "$value": 0.72
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "architect-card": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.25,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 28,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 28,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 60,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Architect card only"
+    },
+    "form-card": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.28,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 24,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 70,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Form card only"
+    }
+  },
+  "motion": {
+    "rise-distance": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Rise as a section enters, once. Off for reduced motion"
+    },
+    "rise-duration": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.7,
+        "unit": "s"
+      }
+    }
+  }
+}
