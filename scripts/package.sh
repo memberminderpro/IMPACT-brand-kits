@@ -194,9 +194,9 @@ links="$(grep -ohE "($repo/(blob/main|releases/latest/download)|$raw)/[^] )|\"<>
 for need in "$raw/" "$repo/blob/main/docs/ai/agent-documentation.md" "$repo/releases/latest/download/IMPACT-Brand-Kits.zip"; do
   grep -qF "$need" <<<"$links" || { echo "No link to $need in the instructions" >&2; exit 1; }
 done
-# The README also links to files by their path.
+# The README also links to files by their path. ../../ leads to a GitHub page.
 links="$links
-$(grep -oE '(\]\(|src="|srcset=")[^)"#]+' "$root/README.md" | sed -E -e 's/^(\]\(|src(set)?=")//' -e 's/%20/ /g' | grep -vE '^(https?:|\.\./\.\./releases)' | sort -u | sed "s|^|$repo/blob/main/|")"
+$(grep -oE '(\]\(|src="|srcset=")[^)"#]+' "$root/README.md" | sed -E -e 's/^(\]\(|src(set)?=")//' -e 's/%20/ /g' | grep -vE '^(https?:|\.\./\.\./)' | sort -u | sed "s|^|$repo/blob/main/|")"
 while IFS= read -r link; do
   case "$link" in
     "$repo/releases/"*)
