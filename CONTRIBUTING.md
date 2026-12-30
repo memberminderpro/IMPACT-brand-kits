@@ -100,4 +100,6 @@ The zips go to `build/`, which git ignores. The script needs `jq`, `zip` and
 | `package` | All three kits build into a clean zip |
 | `title-scope` | A title that makes a release names the kit that changed, or `site` |
 
-The first three come from `memberminderpro/.github`. The other two live here.
+All five live in `.github/workflows`. The first three, and the Release Please
+workflow, are copies of the organization's shared versions. This repository is
+public and cannot call those directly, so copy later changes over by hand.
