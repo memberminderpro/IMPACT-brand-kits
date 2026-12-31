@@ -16,7 +16,7 @@
 Paste this into a new chat in the AI tool you use, and send it:
 
 ```txt
-Read the agent documentation at https://github.com/memberminderpro/IMPACT-brand-kits/blob/main/docs/ai/agent-documentation.md and follow the instructions.
+Read the agent documentation at https://brand.memberminder.pro/impact/agent-instructions.md and follow the instructions.
 ```
 
 Your AI may ask you questions or give you more steps. That depends on your AI tool and how it is set up.
