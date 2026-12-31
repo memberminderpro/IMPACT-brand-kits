@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-membership-solutions-v1.2.0...impact-membership-solutions-v1.3.0) (2026-12-30)
+
+
+### Features
+
+* **ibc,ims,isn:** train the AI on every kit with two questions ([#21](https://github.com/memberminderpro/IMPACT-brand-kits/issues/21)) ([eea5bf8](https://github.com/memberminderpro/IMPACT-brand-kits/commit/eea5bf8b48635d3ae36e25e6f417b9bb9d9bd13f))
+
 ## [1.2.0](https://github.com/memberminderpro/IMPACT-brand-kits/compare/impact-membership-solutions-v1.1.1...impact-membership-solutions-v1.2.0) (2026-12-30)
 
 
