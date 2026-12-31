@@ -189,9 +189,10 @@ done
 downloads=" IMPACT-Brand-Kits.zip $(printf '%s-skill.zip %s-guide.md ' $(for kit in "${kits[@]}"; do echo "$kit" "$kit"; done))"
 repo=https://github.com/memberminderpro/IMPACT-brand-kits
 raw=https://raw.githubusercontent.com/memberminderpro/IMPACT-brand-kits/main
+instructions=https://brand.memberminder.pro/impact/agent-instructions.md  # serves docs/ai/agent-documentation.md from main
 docs=("$root/README.md" "$root/docs/ai/agent-documentation.md" "$root/setup/AGENTS.md" "$root/setup/START HERE.html")
-links="$(grep -ohE "($repo/(blob/main|releases/latest/download)|$raw)/[^] )|\"<>]+" "${docs[@]}" | sed 's/[.,]$//' | sort -u)"
-for need in "$raw/" "$repo/blob/main/docs/ai/agent-documentation.md" "$repo/releases/latest/download/IMPACT-Brand-Kits.zip"; do
+links="$(grep -ohE "($repo/(blob/main|releases/latest/download)|$raw)/[^] )|\"<>]+|$instructions" "${docs[@]}" | sed 's/[.,]$//' | sort -u)"
+for need in "$raw/" "$instructions" "$repo/releases/latest/download/IMPACT-Brand-Kits.zip"; do
   grep -qF "$need" <<<"$links" || { echo "No link to $need in the instructions" >&2; exit 1; }
 done
 # The README also links to files by their path. ../../ leads to a GitHub page.
@@ -202,6 +203,7 @@ while IFS= read -r link; do
     "$repo/releases/"*)
       file="$build/${link##*/}"
       [[ "$downloads" == *" ${link##*/} "* ]] || file=not-attached ;;
+    "$instructions")    file="$root/docs/ai/agent-documentation.md" ;;
     "$raw/"*)           file="$root/${link#"$raw"/}" ;;
     *)                  file="$root/${link#"$repo"/blob/main/}" ;;
   esac

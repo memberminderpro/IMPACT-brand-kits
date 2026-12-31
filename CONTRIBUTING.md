@@ -93,8 +93,9 @@ Release Please owns the version numbers, the changelogs, the tags and
 ## Instructions for AI tools
 
 The prompt at the top of the README sends AI tools to
-`docs/ai/agent-documentation.md`. They read it from `main`, so a change there works as
-soon as it is merged. Don't move or rename the file. `scripts/package.sh` checks that
+https://brand.memberminder.pro/impact/agent-instructions.md. That address serves
+`docs/ai/agent-documentation.md` from `main`, so edit the file here: a change works within
+about 10 minutes of the merge. Don't move or rename the file. `scripts/package.sh` checks that
 the file and download links in it, in the README and in `setup` lead to a real file.
 
 ## Build a zip on your computer
